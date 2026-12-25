@@ -1,5 +1,50 @@
 # Changelog
 
+## 3.1.0 - revamp/open-issues
+
+Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
+
+### Added
+
+- Site plug-in package `mquicker/sites/`. Each site is one plug-in file
+  with the same three jobs: search for a title, list chapters, and get
+  the page links for a chapter. The registry finds new files on its own.
+- Each series is anchored to one site at add time. MQuicker asks for the
+  name, the site, then searches that site for the title. The user picks
+  a match. The series stores the anchor site code, the site's own title,
+  and the URL. Old lists still load.
+- Check All, Show New, Save Results, and Save stay fast: one lookup per
+  series on its anchor site only, with no cross-site title matching.
+- Source credit: each chapter result shows the scanlation group name in
+  square brackets and prints the link to the original chapter page.
+  Saved reports include the group name too.
+- Manual re-anchor. When a check fails, MQuicker shows the error and
+  offers to re-anchor that series to a site the user picks. Re-anchor
+  keeps the chapter number and status. New command:
+  `python checker.py reanchor`.
+- Issue #20 note: manual re-anchor is now the way to switch a series to
+  another site or source. Automatic switching after a pickup threshold
+  is not built.
+
+### Changed
+
+- Replaced `mquicker/scraper.py` with the plug-in package. Plug-in pages
+  are parsed with CSS selectors in each site file.
+- `mquicker/dynamic.py` now loads one JavaScript page for a plug-in
+  instead of batching all dynamic pages.
+- `saved/list.txt` now uses four fields:
+  `Name|Link|Source|SiteTitle|`. The old three-field format still loads.
+- Search matches are title matches only at add or re-anchor time.
+- Docs updated: `README.md`, `docs/USAGE.md`, `docs/ARCHITECTURE.md`,
+  and `docs/MAINTAINER.md`.
+
+### Tests
+
+- 111 offline pytest tests. `tests/test_sites.py` checks all 11 site
+  plug-ins with saved copies of pages in `tests/fixtures/sites/`.
+- Added tests for add-time search, anchor storage, re-anchor, group
+  credit, and the check-failure re-anchor offer.
+
 ## 3.0.0 - revamp/open-issues
 
 A look-and-feel revamp that also fixes the open issues that could be done
@@ -46,7 +91,8 @@ on a branch.
 ### Still open
 
 - #14 GUI option
-- #20 Switch link and source after pickup threshold
+- #20 Switch link and source after pickup threshold (manual re-anchor
+  covers switching; automatic switching is not built)
 - #21 MyAnimeList import/export
 - #30 Installation page banners on `gh-pages`
 - #33 Click-to-install GUI

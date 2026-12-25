@@ -13,6 +13,14 @@ you read manga without the busywork.
 ## Features
 
 - **One reading list** for many manga and webcomic sites.
+- **One anchor site per manga**: each manga is checked on the site you
+  pick at add time, with one lookup per check.
+- **Site plug-ins**: one file per site with the same search, chapter
+  list, and chapter page jobs.
+- **Source credit**: chapter results show the scanlation group name and
+  link to the original chapter page.
+- **Manual re-anchor**: when a site breaks, move a manga to another site
+  and keep your chapter number and status.
 - **Show All** and **Show New** check modes, with clear colored output.
 - **Save Results** writes a dated report to `saved/MMDDYY.txt`.
 - **View Saved** opens any past report from the menu.
@@ -94,7 +102,8 @@ Then use the numbered menu, or run one command directly:
 | `python checker.py save` | 3 Save Results | Write results to `saved/MMDDYY.txt` |
 | `python checker.py saved` | 4 View Saved | Show a saved results file |
 | `python checker.py current` | 5 Change Current | Update chapters you have read |
-| `python checker.py add` | 6 Add Manga | Add a manga to your list |
+| `python checker.py add` | 6 Add Manga | Add a manga: pick a site, then a search match |
+| `python checker.py reanchor` | - | Move a manga to another site, keeping progress |
 | `python checker.py delete` | 7 Delete Manga | Remove manga from your list |
 | `python checker.py rate` | 8 Rate Manga | Rate your manga |
 | `python checker.py primer` | - | Run the setup wizard again |
@@ -122,10 +131,22 @@ You can still confirm "Are you up to date?" when you are on a middle chapter.
 When a manga is `utd`, MQuicker advances its chapter to the newest release
 after each check.
 
+### Anchor sites and re-anchor
+
+Each manga has one anchor site. When you add a manga, pick the site from
+the source menu. MQuicker searches that site for the title and stores the
+site's own title and series page URL with your manga. A check uses that
+site only.
+
+If a site breaks, a failed check offers to re-anchor the manga. You can
+also run `python checker.py reanchor` at any time. Re-anchor keeps your
+chapter number and status. MQuicker does not switch sites automatically.
+
 ### Supported sources
 
-Source names are case-sensitive in the data files. In the menus, pick a
-source by number or by code.
+Each source is one plug-in file in `mquicker/sites/`. Source names are
+case-sensitive in the data files. In the menus, pick a source by number or
+by code.
 
 | Code | Websites |
 | --- | --- |
@@ -151,7 +172,7 @@ MQuicker keeps your data in plain text files in the project folder:
 
 | File | Purpose |
 | --- | --- |
-| `saved/list.txt` | Manga list: `Name|Link|Source|` per line |
+| `saved/list.txt` | Manga list: `Name|Link|Source|SiteTitle|` per line |
 | `saved/latest.txt` | Progress: `chapter status` per line |
 | `saved/MMDDYY.txt` | Saved check results from Save Results |
 | `saved/reading_time.csv` | Reading time in seconds, logged per session |
@@ -172,9 +193,10 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The test suite covers the data model, storage, scraping helpers, prompts,
+The test suite covers the data model, storage, site plug-ins, prompts,
 personalization actions, reporting, and the command line. It does not need
-the internet.
+the internet. Each site plug-in is tested with saved page copies in
+`tests/fixtures/sites/`.
 
 ## Documentation
 
