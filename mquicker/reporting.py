@@ -4,37 +4,35 @@ import webbrowser
 from collections import namedtuple
 from datetime import datetime
 
-from . import cloud, config, dynamic, storage, ui
-from .scraper import ScrapeError, chapter_ahead, manga_strip
-from .utils import format_chapter
+from . import cloud, config, dynamic, sites, storage, ui
+from .sites.base import ScrapeError
+from .utils import format_chapter, parse_chapter
 
-Result = namedtuple("Result", "manga latest link error")
+Result = namedtuple("Result", "manga latest link error group", defaults=("",))
+
+
+def chapter_ahead(latest, previous):
+    """True when latest is a real chapter number greater than previous."""
+    return parse_chapter(latest) > parse_chapter(previous)
 
 
 def check_all(mangas):
-    """Check every manga and return one Result per manga."""
-    results = [None] * len(mangas)
-    dynamic_indexes = [i for i, manga in enumerate(mangas) if manga.uses_dynamic_source]
-    dynamic_set = set(dynamic_indexes)
-    for i, manga in enumerate(mangas):
-        if i in dynamic_set:
-            continue
-        try:
-            latest, link = manga_strip(manga)
-            results[i] = Result(manga, latest, link, None)
-        except ScrapeError as exc:
-            results[i] = Result(manga, None, manga.link, str(exc))
+    """Check every manga on its anchor site. One lookup per title.
 
-    if dynamic_indexes:
-        print(ui.dim("Loading JavaScript websites..."))
-        dynamic_mangas = [mangas[i] for i in dynamic_indexes]
-        fetched = dynamic.fetch_dynamic(dynamic_mangas)
-        for i, (chapter, link) in zip(dynamic_indexes, fetched):
-            manga = mangas[i]
-            if chapter is None:
-                results[i] = Result(manga, None, manga.link, "page did not load (needs PyQt5?)")
-            else:
-                results[i] = Result(manga, chapter, link or manga.link, None)
+    Returns one Result per manga. A failed check has error set and keeps
+    the manga's own series link.
+    """
+    results = []
+    for manga in mangas:
+        try:
+            plugin = sites.get(manga.source)
+            chapters = plugin.list_chapters(manga.link)
+            if not chapters:
+                raise ScrapeError("could not find a chapter list on the page")
+            latest = chapters[0]
+            results.append(Result(manga, latest.number, latest.url, None, latest.group))
+        except ScrapeError as exc:
+            results.append(Result(manga, None, manga.link, str(exc)))
     return results
 
 
@@ -42,31 +40,47 @@ def _latest_values(results):
     return [result.latest if result is not None and not result.error else None for result in results]
 
 
+def _chapter_tag(result):
+    return f" [{result.group}]" if result.group else ""
+
+
 def _report(results, open_browser=True, opener=None, only_new=False):
     opener = opener or webbrowser.open_new_tab
     new_count = 0
     ok_count = 0
-    failed = 0
+    failed = []
     for result in results:
         manga = result.manga
         previous = format_chapter(manga.chapter)
         if result.error:
-            failed += 1
+            failed.append(result)
             print(ui.warn(f"  !  {manga.name}: check failed ({result.error})"))
             continue
         latest = result.latest
         if chapter_ahead(latest, manga.chapter):
             new_count += 1
             link = result.link or manga.link
-            print(ui.warn(f"  NEW  {manga.name}: {previous} -> {latest}") + "  " + ui.info(link))
+            print(
+                ui.warn(f"  NEW  {manga.name}: {previous} -> {latest}{_chapter_tag(result)}")
+                + "  "
+                + ui.info(link)
+            )
             if manga.status == config.UTD and open_browser:
                 opener(link)
         else:
             ok_count += 1
             if not only_new:
-                print(ui.success(f"  OK   {manga.name}: {previous} -> {latest}"))
-    print(ui.dim(f"{new_count} new, {ok_count} up to date, {failed} failed."))
-    return new_count
+                print(ui.success(f"  OK   {manga.name}: {previous} -> {latest}{_chapter_tag(result)}"))
+    print(ui.dim(f"{new_count} new, {ok_count} up to date, {len(failed)} failed."))
+    return new_count, failed
+
+
+def _offer_reanchor(mangas, failed):
+    if not failed:
+        return 0
+    from .personalize import offer_reanchor
+
+    return offer_reanchor(mangas, [result.manga for result in failed])
 
 
 def show_all(mangas, open_browser=True, opener=None):
@@ -77,8 +91,9 @@ def show_all(mangas, open_browser=True, opener=None):
     storage.start_reading_session()
     print(ui.info(f"Checking {len(mangas)} manga..."))
     results = check_all(mangas)
-    _report(results, open_browser=open_browser, opener=opener, only_new=False)
+    _new, failed = _report(results, open_browser=open_browser, opener=opener, only_new=False)
     dynamic.update_latest(mangas, _latest_values(results))
+    _offer_reanchor(mangas, failed)
     cloud.log_action("all")
     return results
 
@@ -91,8 +106,9 @@ def show_new(mangas, open_browser=True, opener=None):
     storage.start_reading_session()
     print(ui.info(f"Checking {len(mangas)} manga..."))
     results = check_all(mangas)
-    _report(results, open_browser=open_browser, opener=opener, only_new=True)
+    _new, failed = _report(results, open_browser=open_browser, opener=opener, only_new=True)
     dynamic.update_latest(mangas, _latest_values(results))
+    _offer_reanchor(mangas, failed)
     cloud.log_action("new")
     return results
 
@@ -108,21 +124,26 @@ def save_results(mangas):
     path = config.SAVED_DIR / f"{datetime.now().strftime('%m%d%y')}.txt"
     lines = []
     new_count = 0
+    failed = []
     for result in results:
         manga = result.manga
         previous = format_chapter(manga.chapter)
         if result.error:
+            failed.append(result)
             lines.append(f"FAILED {manga.name}: check failed ({result.error})\n\n")
             continue
         latest = result.latest
         if chapter_ahead(latest, manga.chapter):
             new_count += 1
             link = result.link or manga.link
-            lines.append(f"NEW {manga.name}: {previous} -> {latest} + Link: {link}\n\n")
+            lines.append(
+                f"NEW {manga.name}: {previous} -> {latest}{_chapter_tag(result)} + Link: {link}\n\n"
+            )
         else:
-            lines.append(f"{manga.name}: {previous} -> {latest}\n\n")
+            lines.append(f"{manga.name}: {previous} -> {latest}{_chapter_tag(result)}\n\n")
     path.write_text("".join(lines), encoding="utf-8")
     dynamic.update_latest(mangas, _latest_values(results))
+    _offer_reanchor(mangas, failed)
     print(ui.success(f"Saved {new_count} new chapter(s) to {path}"))
     cloud.log_action("save")
     return path

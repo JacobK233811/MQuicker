@@ -1,8 +1,9 @@
-"""Actions that change the user's list: setup, add, update, delete, rate."""
+"""Actions that change the user's list: setup, add, re-anchor, update, delete, rate."""
 
-from . import cloud, config, storage
+from . import cloud, config, sites, storage, ui
 from .models import Manga
-from .prompts import ask_chapter, ask_link, ask_name, ask_number, choose_source, confirm
+from .prompts import ask_chapter, ask_name, ask_number, choose_match, choose_source, confirm
+from .sites.base import ScrapeError
 from .utils import format_chapter
 
 
@@ -57,8 +58,21 @@ def primer(mangas):
     return kept
 
 
+def _search(plugin, title):
+    """Search one site and return matches, or [] with a clear message."""
+    try:
+        return plugin.search(title)
+    except ScrapeError as exc:
+        print(ui.warn(f"Search failed ({exc})."))
+        return []
+
+
 def add(mangas):
-    """Add one or more manga to the list."""
+    """Add one or more manga to the list.
+
+    The site is chosen first. The title is matched on that site only, and
+    the site's own title and URL are stored with the manga.
+    """
     added = []
     while True:
         print("\nAdd a manga")
@@ -66,19 +80,94 @@ def add(mangas):
         if not name:
             print("Name cannot be empty.")
             continue
-        link = ask_link()
         source = choose_source()
+        plugin = sites.get(source)
+        matches = _search(plugin, name)
+        chosen = choose_match(matches, default_title=name)
+        if chosen is None:
+            print("Add cancelled.")
+            if not confirm("Add another manga?", default=False):
+                break
+            continue
+        site_title, link = chosen
         chapter, status = ask_chapter(name)
-        manga = Manga(name=name, link=link, source=source, chapter=chapter, status=status)
+        manga = Manga(
+            name=name,
+            link=link,
+            source=source,
+            chapter=chapter,
+            status=status,
+            site_title=site_title,
+        )
         mangas.append(manga)
         added.append(manga)
         storage.save_mangas(mangas)
-        print(f"Added {name}.")
+        print(f"Added {name} (site: {site_title}).")
         if not confirm("Add another manga?", default=False):
             break
     cloud.log_action("add manga", len(added))
     cloud.log_mangas("add manga", [m.name for m in added])
     return added
+
+
+def reanchor_one(manga):
+    """Move one manga to a new anchor site. Progress is kept.
+
+    Returns True when the manga moved, False when the user cancelled.
+    """
+    print(f"Re-anchor {manga.name} (currently {manga.source}).")
+    source = choose_source(default=manga.source)
+    plugin = sites.get(source)
+    query = manga.site_title or manga.name
+    matches = _search(plugin, query)
+    chosen = choose_match(matches, default_title=query)
+    if chosen is None:
+        print("Re-anchor cancelled.")
+        return False
+    site_title, link = chosen
+    old_source = manga.source
+    manga.source = source
+    manga.link = link
+    manga.site_title = site_title or query
+    print(
+        f"Re-anchored {manga.name} to {source} (was {old_source}). "
+        f"Chapter stays at {format_chapter(manga.chapter)} ({manga.status})."
+    )
+    return True
+
+
+def offer_reanchor(mangas, failed):
+    """Offer to re-anchor manga whose check failed. mangas is the full list."""
+    changed = 0
+    for manga in failed:
+        if not confirm(f"Re-anchor {manga.name} to another site?", default=False):
+            continue
+        if reanchor_one(manga):
+            changed += 1
+    if changed:
+        storage.save_mangas(mangas)
+        print(f"Re-anchored {changed} manga.")
+    return changed
+
+
+def reanchor(mangas):
+    """Ask which manga to re-anchor and move them to a site the user picks."""
+    if not mangas:
+        print("Your list is empty. Add manga first.")
+        return 0
+    print("Re-anchor keeps your chapter number and status.")
+    changed = 0
+    for manga in list(mangas):
+        if not confirm(f"Re-anchor {manga.name} (currently {manga.source})?", default=False):
+            continue
+        if reanchor_one(manga):
+            changed += 1
+    if changed:
+        storage.save_mangas(mangas)
+        print(f"Re-anchored {changed} manga.")
+    else:
+        print("No manga re-anchored.")
+    return changed
 
 
 def change_current(mangas):

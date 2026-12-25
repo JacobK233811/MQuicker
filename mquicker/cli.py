@@ -6,7 +6,7 @@ import sys
 
 from . import cloud, config, personalize, reporting, storage, ui
 
-COMMANDS = ("all", "new", "save", "saved", "current", "add", "delete", "rate", "primer")
+COMMANDS = ("all", "new", "save", "saved", "current", "add", "reanchor", "delete", "rate", "primer")
 
 
 def build_parser():
@@ -43,6 +43,8 @@ def run_action(action, mangas, open_browser=True):
         personalize.change_current(mangas)
     elif action == "add":
         personalize.add(mangas)
+    elif action == "reanchor":
+        personalize.reanchor(mangas)
     elif action == "delete":
         personalize.delete_manga(mangas)
     elif action == "rate":

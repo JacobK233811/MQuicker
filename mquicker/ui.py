@@ -101,6 +101,7 @@ def help_examples():
         "  python checker.py saved      open a saved results file\n"
         "  python checker.py current    update the chapters you have read\n"
         "  python checker.py add        add a manga\n"
+        "  python checker.py reanchor   move a manga to another site\n"
         "  python checker.py delete     remove manga from your list\n"
         "  python checker.py rate       rate your manga\n"
         "  python checker.py primer     run the setup wizard again\n"

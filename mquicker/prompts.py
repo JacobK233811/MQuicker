@@ -1,6 +1,6 @@
 """Input helpers with clear questions and safe defaults."""
 
-from . import config
+from . import config, sites
 from .utils import infer_status, parse_chapter
 
 
@@ -34,22 +34,47 @@ def ask_link():
 
 
 def choose_source(default=None):
-    """Show a numbered list of sources and return the chosen source code."""
-    codes = list(config.SOURCE_METHODS)
+    """Show a numbered list of site plug-ins and return the chosen code."""
+    plugins = sites.plugins()
+    codes = [plugin.code for plugin in plugins]
     print("Supported sources:")
-    for number, code in enumerate(codes, 1):
-        site = config.SOURCE_SITES.get(code, "")
-        print(f"  {number:>2}. {code:<11} {site}")
-    fallback = default or codes[0]
+    for number, plugin in enumerate(plugins, 1):
+        print(f"  {number:>2}. {plugin.code:<11} {plugin.site}")
+    fallback = default if default in codes else codes[0]
     while True:
         raw = input(f"Source (number or code) [{fallback}]: ").strip()
         if not raw:
             return fallback
-        if raw in config.SOURCE_METHODS:
+        if raw in codes:
             return raw
         if raw.isdigit() and 1 <= int(raw) <= len(codes):
             return codes[int(raw) - 1]
         print("Please choose a source from the list.")
+
+
+def choose_match(matches, default_title=""):
+    """Pick one search match, or paste a link instead.
+
+    Returns (site_title, url), or None when the user cancels.
+    """
+    if matches:
+        print("Matches:")
+        for number, match in enumerate(matches, 1):
+            print(f"  {number:>2}. {match.title}  {match.url}")
+        prompt = "Choose a match number, paste a link, or press Enter to cancel: "
+    else:
+        print("No matches found. Paste the manga page link instead, or press Enter to cancel.")
+        prompt = "Link (starts with https://): "
+    while True:
+        raw = input(prompt).strip()
+        if not raw:
+            return None
+        if raw.isdigit() and 1 <= int(raw) <= len(matches):
+            match = matches[int(raw) - 1]
+            return match.title, match.url
+        if raw.startswith("https://") and "." in raw:
+            return default_title, raw
+        print("Please choose a match number or paste a link that starts with https://.")
 
 
 def ask_chapter(title, latest=None, ask_utd=True):
