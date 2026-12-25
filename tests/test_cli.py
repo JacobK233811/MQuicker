@@ -45,10 +45,12 @@ def test_run_action_dispatches(home, monkeypatch):
     calls = []
     monkeypatch.setattr(cli.reporting, "show_all", lambda m, open_browser=True: calls.append("all"))
     monkeypatch.setattr(cli.personalize, "delete_manga", lambda m: calls.append("delete"))
+    monkeypatch.setattr(cli.personalize, "reanchor", lambda m: calls.append("reanchor"))
     mangas = []
     cli.run_action("all", mangas)
+    cli.run_action("reanchor", mangas)
     cli.run_action("delete", mangas)
-    assert calls == ["all", "delete"]
+    assert calls == ["all", "reanchor", "delete"]
 
 
 def test_main_runs_single_command(home, monkeypatch):

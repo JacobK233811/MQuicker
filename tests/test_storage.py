@@ -8,8 +8,8 @@ def test_first_run_has_no_mangas(home):
 
 def test_save_and_load_round_trip(home):
     mangas = [
-        Manga("One", "https://example.com/one", "ReadMng", 10, "wip"),
-        Manga("Two", "https://example.com/two", "WP", 2.5, "utd"),
+        Manga("One", "https://example.com/one", "ReadMng", 10, "wip", "One Site"),
+        Manga("Two", "https://example.com/two", "WP", 2.5, "utd", "Two Site"),
     ]
     storage.save_mangas(mangas)
     assert config.LIST_FILE.exists()

@@ -1,4 +1,5 @@
 from mquicker import prompts
+from mquicker.sites.base import Series
 
 
 def test_choose_source_by_number(feed):
@@ -55,6 +56,28 @@ def test_confirm_defaults(feed):
     assert prompts.confirm("Sure?", default=False) is False
     feed("yes")
     assert prompts.confirm("Sure?", default=False) is True
+
+
+def test_choose_source_unknown_default_falls_back_to_first(feed):
+    feed("")
+    assert prompts.choose_source(default="NoSuchSite") == "Mangelo"
+
+
+def test_choose_match_by_number(feed):
+    matches = [Series("One", "https://e.com/1", "ReadMng"), Series("Two", "https://e.com/2", "ReadMng")]
+    feed("2")
+    assert prompts.choose_match(matches) == ("Two", "https://e.com/2")
+
+
+def test_choose_match_accepts_pasted_link(feed):
+    feed("https://e.com/manual")
+    assert prompts.choose_match([], default_title="Demo") == ("Demo", "https://e.com/manual")
+
+
+def test_choose_match_cancel_and_retry(feed, capsys):
+    feed("nope", "")
+    assert prompts.choose_match([], default_title="Demo") is None
+    assert "Please choose a match number" in capsys.readouterr().out
 
 
 def test_ask_number_retries(feed, capsys):
