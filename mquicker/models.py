@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from .config import DYNAMIC_SOURCES, STATUSES, YTS
+from . import sites
+from .config import STATUSES, YTS
 from .utils import format_chapter, infer_status, parse_chapter
 
 
@@ -18,17 +19,26 @@ def parse_latest_line(line):
 
 @dataclass
 class Manga:
-    """One manga on the user's list."""
+    """One manga on the user's list.
+
+    ``name`` is the user's name for the manga. ``site_title`` is the title
+    from the anchor site. ``link`` is the series page URL on that site and
+    ``source`` is the site code.
+    """
 
     name: str
     link: str
     source: str
     chapter: float = 0
     status: str = YTS
+    site_title: str = ""
 
     @property
     def uses_dynamic_source(self):
-        return self.source in DYNAMIC_SOURCES
+        try:
+            return sites.is_dynamic(self.source)
+        except sites.ScrapeError:
+            return False
 
     @classmethod
     def from_list_line(cls, line, latest_line=None):
@@ -36,11 +46,19 @@ class Manga:
         name = parts[0] if parts else ""
         link = parts[1] if len(parts) > 1 else ""
         source = parts[2] if len(parts) > 2 else ""
+        site_title = parts[3] if len(parts) > 3 else ""
         chapter, status = parse_latest_line(latest_line) if latest_line else (0, YTS)
-        return cls(name=name, link=link, source=source, chapter=chapter, status=status)
+        return cls(
+            name=name,
+            link=link,
+            source=source,
+            chapter=chapter,
+            status=status,
+            site_title=site_title,
+        )
 
     def to_list_line(self):
-        return f"{self.name}|{self.link}|{self.source}|\n"
+        return f"{self.name}|{self.link}|{self.source}|{self.site_title}|\n"
 
     def to_latest_line(self):
         return f"{format_chapter(self.chapter)} {self.status}\n"
