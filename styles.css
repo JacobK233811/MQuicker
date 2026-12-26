@@ -243,8 +243,8 @@ details.legacy pre code { background: none; border: 0; padding: 0; font-size: in
   .os-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 760px) {
-  body { font-size: 16px; }
+/* The full nav row needs about 850px, so switch to the menu button before the links overflow. */
+@media (max-width: 860px) {
   .nav { flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 0; min-height: 58px; }
   .nav-toggle { display: inline-flex; order: 3; }
   .nav-cta { order: 2; padding: 0.45rem 0.8rem; font-size: 0.86rem; }
@@ -254,6 +254,10 @@ details.legacy pre code { background: none; border: 0; padding: 0; font-size: in
   }
   .nav-links.open { display: flex; }
   .nav-links a { display: block; padding: 0.55rem 0.6rem; font-size: 0.98rem; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
   .actions .btn { flex: 1 1 auto; }
   .compare, .data-grid, .commands { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
