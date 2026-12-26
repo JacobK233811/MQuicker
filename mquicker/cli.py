@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 
-from . import cloud, config, personalize, reporting, storage, ui
+from . import cloud, config, dragon, personalize, reporting, storage, ui
 
 COMMANDS = ("all", "new", "save", "saved", "current", "add", "reanchor", "delete", "rate", "primer")
 
@@ -56,6 +56,9 @@ def run_action(action, mangas, open_browser=True):
 
 def interactive(mangas, open_browser=True):
     """Show the menu until the user closes it."""
+    # The dragon plays its short idle loop here, then holds still while the
+    # menu prompt waits for input. It does not read keys.
+    dragon.animate()
     ui_banner = ui.banner()
     print(ui_banner)
     print(ui.dim(f"Tracking {len(mangas)} manga. Tip: run 'python checker.py --help' for commands."))
