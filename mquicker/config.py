@@ -22,9 +22,9 @@ STATUS_LABELS = {
 
 # Starter list for new users.
 DEFAULT_LIST = [
-    ("Chronicles of Heavenly Demon", "https://www.readmng.com/chronicles-of-heavenly-demon-3", "ReadMng"),
-    ("Iruma-Kun", "https://www.readmng.com/mairimashita-iruma-kun", "ReadMng"),
-    ("Kingdom", "https://www.readmng.com/kingdom", "ReadMng"),
+    ("Chronicles of Heavenly Demon", "https://www.mangaread.org/manga/chronicles-of-heavenly-demon-manhwa/", "MR"),
+    ("Iruma-Kun", "https://www.mangaread.org/manga/mairimashita-iruma-kun/", "MR"),
+    ("Kingdom", "https://www.mangaread.org/manga/kingdom/", "MR"),
 ]
 
 # Google Sheets IDs used for optional usage logging.

@@ -20,6 +20,7 @@ class DynamicError(Exception):
 # alive between loads. Keep both here so a check with several dynamic sites
 # does not crash on the second one.
 _app = None
+_profile = None
 _page = None
 
 
@@ -56,13 +57,17 @@ def load_html(url, timeout=30):
             "pip install -r requirements-optional.txt"
         ) from None
 
-    global _app, _page
+    global _app, _profile, _page
     os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-logging")
     app = QtWidgets.QApplication.instance()
     if app is None:
         app = QtWidgets.QApplication(sys.argv)
     _app = app
-    page = QtWebEngineWidgets.QWebEnginePage()
+    if _profile is None:
+        # Off-the-record profile: no shared disk cache, so another running
+        # copy of MQuicker cannot lock it and block this page load.
+        _profile = QtWebEngineWidgets.QWebEngineProfile()
+    page = QtWebEngineWidgets.QWebEnginePage(_profile)
     _page = page
     loop = QtCore.QEventLoop()
     state = {"html": None}
