@@ -1,0 +1,38 @@
+name: Assemble demo GIF
+
+on:
+  push:
+    branches: [gh-pages]
+    paths:
+      - '.demo-parts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode parts into assets/demo.gif
+        run: |
+          set -e
+          cat .demo-parts/x0.b64 .demo-parts/x1.b64 .demo-parts/x2.b64 .demo-parts/x3.b64 .demo-parts/x4.b64 .demo-parts/x5.b64 .demo-parts/x6.b64 | tr -d '\r\n ' | base64 -d | xz -d > /tmp/demo.gif
+          ls -l /tmp/demo.gif
+          sha1sum /tmp/demo.gif
+          cp /tmp/demo.gif assets/demo.gif
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/demo.gif
+          git commit -m 'Assemble demo GIF from parts'
+          git push origin HEAD:gh-pages
+          git fetch origin launch/kit
+          git worktree add -b kitwork /tmp/kit origin/launch/kit
+          mkdir -p /tmp/kit/docs
+          cp /tmp/demo.gif /tmp/kit/docs/demo.gif
+          cd /tmp/kit
+          git add docs/demo.gif
+          git commit -m 'Add demo GIF to docs'
+          git push origin HEAD:launch/kit
