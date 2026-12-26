@@ -156,10 +156,10 @@ by code.
 | `MR` | mangaread.org, mangaeffect.com, ... (JavaScript) |
 | `Kakalot` | mangkakalot.com |
 | `lh` | lhtranslation.net |
-| `asura` | asurascans.com (JavaScript) |
+| `asura` | asurascanz.com (JavaScript) |
 | `Zero` | zeroscans.com (JavaScript) |
 | `ManhuaScan` | manhuascan.com |
-| `MangaDex` | mangadex.org (JavaScript) |
+| `MangaDex` | mangadex.org (public API) |
 | `InManga` | inmanga.com (JavaScript) |
 
 JavaScript sites need the optional packages from `requirements-optional.txt`

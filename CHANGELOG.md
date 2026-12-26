@@ -30,6 +30,10 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 - Replaced `mquicker/scraper.py` with the plug-in package. Plug-in pages
   are parsed with CSS selectors in each site file.
+- Live site fixes: WordPress search uses `div.post-title h3 a`. Asura now
+  uses `asurascanz.com`, `div.bsx a` for search, and `div#readerarea img`
+  for chapter pages. MangaDex uses its public API for search, chapters,
+  and pages instead of page selectors.
 - `mquicker/dynamic.py` now loads one JavaScript page for a plug-in
   instead of batching all dynamic pages.
 - `saved/list.txt` now uses four fields:
@@ -40,7 +44,7 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Tests
 
-- 111 offline pytest tests. `tests/test_sites.py` checks all 11 site
+- 112 offline pytest tests. `tests/test_sites.py` checks all 11 site
   plug-ins with saved copies of pages in `tests/fixtures/sites/`.
 - Added tests for add-time search, anchor storage, re-anchor, group
   credit, and the check-failure re-anchor offer.
