@@ -127,6 +127,17 @@ def test_mangadex_steps_back_when_latest_is_not_out_yet():
     assert chapters[0].number == "30"
 
 
+def test_asura_reads_number_from_epcur_span_and_link_from_inepcx_anchor():
+    plugin = sites.get("asura")
+    html = fixture(plugin, "chapters")
+    chapters = plugin.list_chapters("https://asurascans.com/comics/demo-story", get=page_get(html))
+    # The anchor text has no number, so the number must come from the span.
+    assert [chapter.number for chapter in chapters] == ["31", "30"]
+    # The link must come from div.inepcx a.
+    assert chapters[0].url == "https://asurascans.com/comics/demo-story/chapter-31"
+    assert chapters[0].group == "Asura Team"
+
+
 def test_mangelo_academia_link_steps_back():
     plugin = sites.get("Mangelo")
     html = (
