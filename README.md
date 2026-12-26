@@ -6,7 +6,7 @@
 git clone https://github.com/JacobK233811/MQuicker.git && cd MQuicker && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python checker.py
 ```
 
-On Windows, activate with `.venv\Scripts\activate` instead of `. .venv/bin/activate`. Needs Python 3. One-step installers are in review on [`revamp/open-issues`](https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues) and ship in the next release. Full steps, including the current Windows and Mac setup scripts: [jacobk233811.github.io/MQuicker](https://jacobk233811.github.io/MQuicker/#install).
+On Windows, activate with `.venv\Scripts\activate` in Command Prompt or `.\.venv\Scripts\Activate.ps1` in PowerShell instead of `. .venv/bin/activate`. Needs Python 3. One-step installers are in review on [`revamp/open-issues`](https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues) and ship in the next release. Full steps, including the current Windows and Mac setup scripts: [jacobk233811.github.io/MQuicker](https://jacobk233811.github.io/MQuicker/#install).
 
 <p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#Codes">supports web comics from</a> Zero and Leviatan Scans, LHTranslation, Asura Scans, Isekais Scans, and more.</p>
 
@@ -14,7 +14,7 @@ When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</
 
 Windows Users who use the Two-Step Powershell Install can run in one click! Two-Step Install for Mac is available and has similar functionality. After using Two-Step or One-Step Install on Mac, run <em>sh ~/launch.sh</em> to start the program. On Windows, run <em>powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\launch.ps1</em> or use the "MQuicker - For Desktop" shortcut. <b>Choose Show All to see it work and Primer to customize for yourself on first use.</b>
 
-<img src="mcheck_ex.png"/>
+<img src="mcheck_ex.png" alt="IPython window running MQuicker: a() lists every manga with its chapters, and n() lists only manga with a new chapter and a link."/>
 
 <h2><b>For Demo Video, Ctrl+Click</b></h2>
 <a href="https://youtu.be/AyZsZzuTAPg/" target="_blank">YouTube Recording</a>
@@ -24,7 +24,7 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
 <ol>
   <li>a() - Shows all manga on your list with the latest chapter released.</li>
   <li>n() - Shows all manga on your list where you have not read the latest chapter released.</li>
-  <li>s() - Saves all manga on your list with the latest chapter released to a text file named MM/DD/YY.txt within the saved folder.</li>
+  <li>s() - Saves all manga on your list with the latest chapter released to a text file at saved/MMDDYY.txt.</li>
   <li>change_current() - Iterates through every manga on your list and lets you change the latest chapter read and status. Easily skip through with the Enter key.</li>
   <li>add() - Add a manga to your list by providing the Name (no requirements), Link (include the https://), Source Code (see Source in Codes below), Current Chapter, and Status Code.</li>
   <li>primer() - Adjusts the initial list.txt file containing which mangas you'd like to track and latest.txt file containing what chapter you are on (both found within the saved folder).</li>
@@ -46,6 +46,13 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
   <li>readmng.com -> ReadMng</li>
   <li>mangkakalot.com -> Kakalot</li>
   <li>pmscans.com & manhuaplus.com & isekaiscanmanga.com & mangarock.com & mangaeffect.com & muheroacademia.com & mangalogy.com & manhwaworld.com-> WP</li>
+  <li>mangaread.org & mangaeffect.com & other WordPress sites -> MR</li>
+  <li>lhtranslation.net -> lh</li>
+  <li>asurascans.com -> asura</li>
+  <li>zeroscans.com & leviatanscans.com -> Zero</li>
+  <li>manhuascan.com -> ManhuaScan</li>
+  <li>mangadex.org -> MangaDex</li>
+  <li>inmanga.com -> InManga</li>
  </ul>
  
 <h3>Tier - My personal rankings of the "starter pack" manga as seen in <a href="tier.txt">tier.txt</a>. Intended to help selective new readers choose only the best. Found as (#) in manga names.</h3>
