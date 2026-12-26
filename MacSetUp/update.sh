@@ -1,5 +1,5 @@
 cd $HOME/MQuicker
-url='https://jacobk233811.github.io/MQuicker/checker.py'
+url='https://raw.githubusercontent.com/JacobK233811/MQuicker/main/checker.py'
 rm checker.py
 Dest=$HOME/MQuicker/checker.py
 
