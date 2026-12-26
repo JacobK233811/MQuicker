@@ -10,6 +10,12 @@ This file lives on the `launch/kit` branch. The 3.1.0 revamp is on
 `revamp/open-issues` and is not merged into `main` yet. Do not post this
 launch text until the revamp is merged and the release is on `main`.
 
+![MQuicker 3.1.0 demo: the ASCII dragon animates above the new menu, then Show All checks four manga and returns to the menu](docs/demo.gif)
+
+The GIF above is a 10-second recording of the real 3.1.0 revamp app in a
+terminal: the dragon idle loop, the new menu, one live MangaDex check with
+Show All, and back to the menu. It loops.
+
 ---
 
 ## Release notes — MQuicker 3.1.0 (revamp)

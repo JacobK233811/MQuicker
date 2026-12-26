@@ -7,8 +7,9 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
 
 <img src="mcheck_ex.png"/>
 
-<h2><b>For Demo Video, Ctrl+Click</b></h2>
-<a href="https://youtu.be/AyZsZzuTAPg/" target="_blank">YouTube Recording</a>
+<h2><b>Animated demo of 3.1.0</b></h2>
+<p><img src="docs/demo.gif" width="828" alt="MQuicker 3.1.0 demo: the ASCII dragon animates above the new menu, then Show All checks four manga on MangaDex and returns to the menu."></p>
+<p>About 10 seconds, recorded from the terminal in the real 3.1.0 revamp app (dragon idle loop, new menu, one Show All check, back to the menu). Older walkthrough: <a href="https://youtu.be/AyZsZzuTAPg/" target="_blank">YouTube Recording</a></p>
 
  
 # Function Directory
