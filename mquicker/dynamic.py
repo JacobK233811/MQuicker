@@ -16,6 +16,13 @@ class DynamicError(Exception):
     """Raised when a JavaScript page cannot be loaded."""
 
 
+# Qt only allows one application per process, and the browser page must stay
+# alive between loads. Keep both here so a check with several dynamic sites
+# does not crash on the second one.
+_app = None
+_page = None
+
+
 def _use_bundled_qt_plugins():
     """Point Qt at the platform plugins that ship with PyQt5."""
     try:
@@ -49,10 +56,15 @@ def load_html(url, timeout=30):
             "pip install -r requirements-optional.txt"
         ) from None
 
+    global _app, _page
     os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-logging")
-    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
-    loop = QtCore.QEventLoop()
+    app = QtWidgets.QApplication.instance()
+    if app is None:
+        app = QtWidgets.QApplication(sys.argv)
+    _app = app
     page = QtWebEngineWidgets.QWebEnginePage()
+    _page = page
+    loop = QtCore.QEventLoop()
     state = {"html": None}
 
     def finish(html):
@@ -63,9 +75,21 @@ def load_html(url, timeout=30):
         page.toHtml(finish)
 
     page.loadFinished.connect(loaded)
-    QtCore.QTimer.singleShot(int(timeout * 1000), loop.quit)
-    page.load(QtCore.QUrl(url))
-    loop.exec_()
+    timer = QtCore.QTimer()
+    timer.setSingleShot(True)
+    timer.timeout.connect(loop.quit)
+    timer.start(int(timeout * 1000))
+    try:
+        page.load(QtCore.QUrl(url))
+        loop.exec_()
+    finally:
+        timer.stop()
+        try:
+            page.loadFinished.disconnect(loaded)
+        except TypeError:
+            pass
+        page.deleteLater()
+        loop.processEvents()
     if not state["html"]:
         raise DynamicError("page did not load (needs PyQt5?)")
     return state["html"]
