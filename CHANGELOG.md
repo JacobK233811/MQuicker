@@ -6,6 +6,12 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Added
 
+- The dragon mascot from v2.0 is back. A small animated ASCII dragon
+  now sits above the menu banner (`mquicker/dragon.py`). Its wing
+  breathes, the eye blinks, and the tail tip flicks on a short idle loop
+  in the app colours. The loop holds the rest frame while a prompt waits
+  for input and never reads typed keys. Set `MQUICKER_NO_ANIMATION=1` to
+  show only the rest frame.
 - Site plug-in package `mquicker/sites/`. Each site is one plug-in file
   with the same three jobs: search for a title, list chapters, and get
   the page links for a chapter. The registry finds new files on its own.
@@ -48,8 +54,10 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Tests
 
-- 112 offline pytest tests. `tests/test_sites.py` checks all 11 site
-  plug-ins with saved copies of pages in `tests/fixtures/sites/`.
+- 118 offline pytest tests, including the dragon animation frames,
+  colouring, timing, and the hold-while-waiting behaviour.
+  `tests/test_sites.py` checks all 11 site plug-ins with saved copies of
+  pages in `tests/fixtures/sites/`.
 - Added tests for add-time search, anchor storage, re-anchor, group
   credit, and the check-failure re-anchor offer.
 

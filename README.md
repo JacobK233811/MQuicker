@@ -92,6 +92,12 @@ On first run, MQuicker starts a short setup wizard. It asks your name,
 then asks which manga from the starter list to keep and which chapter you
 are on.
 
+The interactive menu greets you with the MQuicker dragon: a small ASCII
+mascot that breathes, blinks, and flicks its tail for a moment, then
+holds still while the menu waits for input. It is drawn in the app colours
+and needs no extra packages. Set `MQUICKER_NO_ANIMATION=1` to show only
+the still frame.
+
 Then use the numbered menu, or run one command directly:
 
 | Command | Menu | What it does |
