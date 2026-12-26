@@ -16,6 +16,20 @@ class DynamicError(Exception):
     """Raised when a JavaScript page cannot be loaded."""
 
 
+def _use_bundled_qt_plugins():
+    """Point Qt at the platform plugins that ship with PyQt5."""
+    try:
+        import PyQt5
+    except ImportError:
+        return
+    plugins = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "plugins")
+    platforms = os.path.join(plugins, "platforms")
+    if os.path.isdir(platforms) and not os.environ.get("QT_QPA_PLATFORM_PLUGIN_PATH"):
+        os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = platforms
+    if os.path.isdir(plugins) and not os.environ.get("QT_PLUGIN_PATH"):
+        os.environ["QT_PLUGIN_PATH"] = plugins
+
+
 def qt_available():
     try:
         from PyQt5 import QtWebEngineWidgets  # noqa: F401
@@ -26,6 +40,7 @@ def qt_available():
 
 def load_html(url, timeout=30):
     """Open one page in a hidden browser and return the final HTML."""
+    _use_bundled_qt_plugins()
     try:
         from PyQt5 import QtCore, QtWidgets, QtWebEngineWidgets
     except ImportError:

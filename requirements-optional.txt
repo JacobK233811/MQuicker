@@ -1,7 +1,10 @@
 # Web sites that load their chapter list with JavaScript.
 # Needed for sources: WP, MR, asura, Zero, InManga.
-PyQt5>=5.15.9
-PyQtWebEngine>=5.15.6
+# Pinned: newer PyQt5 5.15.12 / PyQtWebEngine 5.15.8 crash on Windows.
+PyQt5==5.15.9
+PyQt5-Qt5==5.15.2
+PyQtWebEngine==5.15.6
+PyQtWebEngine-Qt5==5.15.2
 
 # Optional usage logging to Google Sheets. MQuicker works without it.
 gspread>=6.0.0

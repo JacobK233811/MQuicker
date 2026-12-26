@@ -35,7 +35,11 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
   for chapter pages. MangaDex uses its public API for search, chapters,
   and pages instead of page selectors.
 - `mquicker/dynamic.py` now loads one JavaScript page for a plug-in
-  instead of batching all dynamic pages.
+  instead of batching all dynamic pages. It sets the Qt platform plugin
+  path from the installed PyQt5, which fixes the Windows "Could not find
+  the Qt platform plugin" error.
+- Optional PyQt5 packages are pinned in `requirements-optional.txt` to
+  versions that work on Windows.
 - `saved/list.txt` now uses four fields:
   `Name|Link|Source|SiteTitle|`. The old three-field format still loads.
 - Search matches are title matches only at add or re-anchor time.
