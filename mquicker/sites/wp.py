@@ -10,7 +10,7 @@ class WpPlugin(SitePlugin):
     credit = "WP Manga"
     dynamic = True
     search_url = "https://manhuaplus.com/?s={query}&post_type=wp-manga"
-    search_selector = "div.c-tabs-item__content h3 a"
+    search_selector = "div.post-title h3 a"
     chapter_selector = "li.wp-manga-chapter"
     group_selector = "span.chapter-group"
     page_selector = "div.reading-content img"

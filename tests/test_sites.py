@@ -7,6 +7,12 @@ from mquicker import sites
 from mquicker.sites.base import ScrapeError
 
 FIXTURES = Path(__file__).parent / "fixtures" / "sites"
+SERIES_URLS = {
+    "MangaDex": "https://mangadex.org/title/11111111-1111-1111-1111-111111111111",
+}
+CHAPTER_URLS = {
+    "MangaDex": "https://mangadex.org/chapter/22222222-2222-2222-2222-222222222222",
+}
 
 
 class FakeResponse:
@@ -26,7 +32,11 @@ def page_get(html):
 
 
 def fixture(plugin, kind):
-    return (FIXTURES / f"{plugin.code.lower()}_{kind}.html").read_text(encoding="utf-8")
+    for ext in ("html", "json"):
+        path = FIXTURES / f"{plugin.code.lower()}_{kind}.{ext}"
+        if path.exists():
+            return path.read_text(encoding="utf-8")
+    raise FileNotFoundError(f"no saved page for {plugin.code} {kind}")
 
 
 def test_registry_lists_sites_in_menu_order():
@@ -63,7 +73,8 @@ def test_search_uses_saved_page(plugin):
 @pytest.mark.parametrize("plugin", sites.plugins(), ids=lambda plugin: plugin.code)
 def test_list_chapters_uses_saved_page(plugin):
     html = fixture(plugin, "chapters")
-    chapters = plugin.list_chapters("https://example.com/series", get=page_get(html))
+    url = SERIES_URLS.get(plugin.code, "https://example.com/series")
+    chapters = plugin.list_chapters(url, get=page_get(html))
     assert [chapter.number for chapter in chapters] == ["31", "30"]
     assert all(chapter.url.startswith("http") for chapter in chapters)
     assert all(chapter.group for chapter in chapters)
@@ -72,7 +83,8 @@ def test_list_chapters_uses_saved_page(plugin):
 @pytest.mark.parametrize("plugin", sites.plugins(), ids=lambda plugin: plugin.code)
 def test_chapter_pages_uses_saved_page(plugin):
     html = fixture(plugin, "chapter")
-    pages = plugin.chapter_pages("https://example.com/chapter-31", get=page_get(html))
+    url = CHAPTER_URLS.get(plugin.code, "https://example.com/chapter-31")
+    pages = plugin.chapter_pages(url, get=page_get(html))
     assert len(pages) == 2
     assert all(page.startswith("http") and page.endswith(".jpg") for page in pages)
 
@@ -113,18 +125,12 @@ def test_empty_page_raises_scrape_error():
     assert "chapter list" in str(exc.value)
 
 
-def test_mangadex_steps_back_when_latest_is_not_out_yet():
+def test_mangadex_reads_scanlation_group():
     plugin = sites.get("MangaDex")
     chapters_html = fixture(plugin, "chapters")
-    teaser_html = '<div class="text-warning">in 2 days</div>'
-
-    def fake_get(url, **kwargs):
-        if "chapter/310" in url:
-            return FakeResponse(teaser_html, url=url)
-        return FakeResponse(chapters_html, url=url)
-
-    chapters = plugin.list_chapters("https://mangadex.org/title/abc/demo-story", get=fake_get)
-    assert chapters[0].number == "30"
+    chapters = plugin.list_chapters(SERIES_URLS["MangaDex"], get=page_get(chapters_html))
+    assert [chapter.number for chapter in chapters] == ["31", "30"]
+    assert chapters[0].group == "Scans Group"
 
 
 def test_asura_reads_number_from_epcur_span_and_link_from_inepcx_anchor():

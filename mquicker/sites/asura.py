@@ -1,4 +1,4 @@
-"""Site plug-in for asurascans.com."""
+"""Site plug-in for asurascanz.com."""
 
 from urllib.parse import urljoin
 
@@ -10,16 +10,16 @@ from .base import Chapter, ScrapeError, SitePlugin
 
 class AsuraPlugin(SitePlugin):
     code = "asura"
-    site = "asurascans.com"
+    site = "asurascanz.com"
     order = 7
     credit = "Asura Scans"
     dynamic = True
-    search_url = "https://asurascans.com/?s={query}"
-    search_selector = "div.list-item a"
+    search_url = "https://asurascanz.com/?s={query}"
+    search_selector = "div.bsx a"
     chapter_selector = "div.inepcx"
     number_selector = "span.epcur.epcurlast"
     group_selector = "span.chapter-group"
-    page_selector = "div.reading-content img"
+    page_selector = "div#readerarea img"
 
     def list_chapters(self, url, get=None):
         """Read the chapter number from span.epcur.epcurlast and the link from div.inepcx a."""
