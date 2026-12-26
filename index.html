@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MQuicker — Stop clicking through links to check for a new chapter</title>
+  <meta name="description" content="MQuicker is a small Python command-line tool that keeps one reading list for your manga and webcomics. It checks each site, shows the latest chapter, and tells you what is new.">
+  <meta name="theme-color" content="#0a0e16">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="MQuicker — manga reading list and chapter checker">
+  <meta property="og:description" content="One reading list for your manga and webcomics. One lookup per manga. Source credit, manual re-anchor, saved reports, and plain-text data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jacobk233811.github.io/MQuicker/">
+  <meta property="og:image" content="https://jacobk233811.github.io/MQuicker/assets/shot-menu.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="MQuicker home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7ee787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+        </span>
+        <span>MQuicker</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="nav-cta" href="#install">Install</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#sources">Sites</a></li>
+        <li><a href="#format">Saved list</a></li>
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#update">Update</a></li>
+        <li><a href="https://github.com/JacobK233811/MQuicker">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> MQuicker 3.1.0 revamp · in review on GitHub</p>
+          <h1>Stop clicking through links to check for a <em>new chapter.</em></h1>
+          <p class="lede">MQuicker keeps one reading list for every manga and webcomic you follow. It checks each site, shows the latest chapter, and tells you what is new — from a fast terminal menu that stays out of your way.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#install">Install MQuicker</a>
+            <a class="btn btn-ghost" href="#screenshots">See it run</a>
+            <a class="btn btn-ghost" href="https://github.com/JacobK233811/MQuicker">View on GitHub</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> 11 site plug-ins</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> One lookup per manga</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Plain-text data you own</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Python 3.9+</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <img src="assets/shot-menu.png" width="844" height="576" alt="MQuicker 3.1.0 interactive menu in a terminal. Menu options: 1 Show All, 2 Show New, 3 Save Results, 4 View Saved, 5 Change Current, 6 Add Manga, 7 Delete Manga, 8 Rate Manga, 9 Close.">
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Why MQuicker</span>
+          <h2>A reading list beats a pile of browser tabs.</h2>
+          <p>Reading in a browser tab works until you follow more than a few series. Then you spend more time opening bookmarks and scanning chapter lists than reading. MQuicker does the checking for you, in one place, with one job.</p>
+        </div>
+        <div class="compare">
+          <div class="compare-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+              Reading in browser tabs
+            </h3>
+            <ul>
+              <li><svg class="bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Open every site, one bookmark at a time, to see if a chapter is out.</li>
+              <li><svg class="bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Try to remember which chapter you were on for each series.</li>
+              <li><svg class="bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Pop-ups, trackers, and a different layout on every site.</li>
+              <li><svg class="bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Miss updates for weeks because checking is boring.</li>
+            </ul>
+          </div>
+          <div class="compare-card better">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+              Reading with MQuicker
+            </h3>
+            <ul>
+              <li><svg class="good" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> One list for every series, across 11 supported sites.</li>
+              <li><svg class="good" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> One lookup per manga on the site you picked. No slow multi-site scans.</li>
+              <li><svg class="good" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Scanlation group credit and a direct link to the new chapter page.</li>
+              <li><svg class="good" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Your list is plain text on your computer. No account, no lock-in.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Features</span>
+          <h2>Built for people who follow a lot of series.</h2>
+          <p>Cards marked <span class="badge today" style="position:static">Today</span> work in the current release. Cards marked <span class="badge next" style="position:static">Next release</span> are in the 3.1.0 revamp on the <a href="https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues">revamp/open-issues</a> branch and are not in a release yet.</p>
+        </div>
+        <div class="features">
+          <article class="card">
+            <span class="badge today">Today</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <h3>One reading list</h3>
+            <p>Add every manga and webcomic you follow once. Show All checks each entry and prints its latest chapter. Show New prints only the entries with something new.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg></span>
+            <h3>One anchor site per manga</h3>
+            <p>Pick the site when you add a manga. MQuicker stores that site and checks only there, so a check is one lookup per manga with no cross-site title matching.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7l9 4 9-4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3>One plug-in per site</h3>
+            <p>Each supported site is one small file in <code>mquicker/sites/</code> with the same three jobs: search, list chapters, and get chapter pages. Adding a site does not touch the app.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+            <h3>Source credit on every result</h3>
+            <p>New chapters show the scanlation group name in square brackets and link straight to the original chapter page on the anchor site. Saved reports include the group name too.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
+            <h3>Manual re-anchor that keeps progress</h3>
+            <p>When a site breaks or moves, move the manga to a different site without losing your chapter or status. Run <code>python checker.py reanchor</code>, or accept the offer when a check fails.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+            <h3>Automatic status</h3>
+            <p>No more typing <code>yts</code>, <code>wip</code>, or <code>utd</code>. MQuicker works out the status from your chapter number and asks one yes/no question when you are in the middle of a series.</p>
+          </article>
+          <article class="card">
+            <span class="badge today">Today</span>
+            <span class="card-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span>
+            <h3>Saved results files</h3>
+            <p>Save Results writes a dated report to <code>saved/MMDDYY.txt</code>. The revamp adds View Saved, so you can open any past report from the menu or with <code>python checker.py saved</code>.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Reading time</h3>
+            <p>MQuicker logs the time between a chapter check and your progress update to <code>saved/reading_time.csv</code>, so you can see how long you spend reading.</p>
+          </article>
+          <article class="card">
+            <span class="badge next">Next release</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3>Local first, private by default</h3>
+            <p>Works offline for your local list. Usage logging to Google Sheets is optional and never blocks the program. Turn it off with <code>--offline</code> or <code>MQUICKER_OFFLINE=1</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screenshots">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Screenshots</span>
+          <h2>This is the real app on the revamp branch.</h2>
+          <p>Captured from MQuicker 3.1.0 (<code>revamp/open-issues</code>) running on Linux. The check uses the live MangaDex public API. No manga pages are shown.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/shot-check.png" width="1504" height="224" loading="lazy" alt="MQuicker Show All output. NEW Kingdom: 827 to 828 [Sense Scans] with chapter link. NEW Berserk: 385 to 386 [TAMT]. NEW Sousou no Frieren: Betsutan: 1 to 3 [Kirei Cake]. OK Vinland Saga (Fan-Colored): 180 to 180 [Vinland color]. Summary: 3 new, 1 up to date, 0 failed.">
+            <figcaption>Show All: one lookup per manga, scanlation group credit, and a link to the chapter page for each new chapter.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/shot-menu.png" width="844" height="576" loading="lazy" alt="MQuicker 3.1.0 banner and numbered interactive menu: Show All, Show New, Save Results, View Saved, Change Current, Add Manga, Delete Manga, Rate Manga, Close.">
+            <figcaption>The interactive menu. Every menu item also has a direct command, such as <code>python checker.py new</code>.</figcaption>
+          </figure>
+        </div>
+        <p class="shot-note">Screenshots are terminal output captured from the real program run and rendered as images with the app's own colors. The titles shown come from MangaDex search results; MQuicker shows chapter names only and does not display or host manga pages.</p>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Supported sites</span>
+          <h2>11 site plug-ins, one for each source.</h2>
+          <p>Each source is one plug-in file in <code>mquicker/sites/</code>. Source names are case-sensitive in the data files. In the menus, pick a source by number or by code.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Code</th><th scope="col">Websites</th><th scope="col">How it loads</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Mangelo</code></td><td>manganato.com</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>ReadMng</code></td><td>readmng.com</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>Kakalot</code></td><td>mangkakalot.com</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>WP</code></td><td>manhuaplus.com, pmscans.com, isekaiscanmanga.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>MR</code></td><td>mangaread.org, mangaeffect.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>lh</code></td><td>lhtranslation.net</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>asura</code></td><td>asurascanz.com</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>Zero</code></td><td>zeroscans.com</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>ManhuaScan</code></td><td>manhuascan.com</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>MangaDex</code></td><td>mangadex.org (public API)</td><td><span class="pill api">Public API</span></td></tr>
+              <tr><td><code>InManga</code></td><td>inmanga.com</td><td><span class="pill js">JavaScript</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources-note">JavaScript sites need the optional packages from <code>requirements-optional.txt</code> (PyQt5 and PyQtWebEngine). Without them, MQuicker reports those entries as failed and still checks the other sites. Today's release already has codes for these sources inside its single script. The revamp replaces that scraper with one plug-in per site and fixes live site layouts: Asura moves to asurascanz.com with new selectors, WordPress search uses the current markup, and MangaDex uses its public API.</p>
+      </div>
+    </section>
+
+    <!-- SAVED LIST FORMAT -->
+    <section id="format">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Your data</span>
+          <h2>Plain text files you can read, back up, and edit.</h2>
+          <p>MQuicker keeps your data in the project folder. New in 3.1.0: <code>saved/list.txt</code> has four fields per line — your name, the series page link, the anchor site code, and the site's own title. Old three-field lines still load; the site title stays empty until you re-anchor that manga.</p>
+        </div>
+        <div class="data-grid">
+          <figure class="code-card">
+            <figcaption><strong>Reading list</strong> <code>saved/list.txt</code></figcaption>
+            <pre><code>Name|Link|Source|SiteTitle|
+Solo Leveling (1)|https://www.asurascans.com/manga/4569947261-solo-leveling/|asura|Solo Leveling|
+Kingdom|https://www.readmng.com/kingdom|ReadMng|Kingdom|</code></pre>
+          </figure>
+          <figure class="code-card">
+            <figcaption><strong>Progress</strong> <code>saved/latest.txt</code></figcaption>
+            <pre><code>chapter status
+150 wip
+663 utd</code></pre>
+          </figure>
+          <figure class="code-card">
+            <figcaption><strong>Saved check report</strong> <code>saved/MMDDYY.txt</code></figcaption>
+            <pre><code>NEW Solo Leveling: 150 -&gt; 151 [Asura Scans] + Link: https://www.asurascans.com/comics/.../chapter-151
+
+Kingdom: 663 -&gt; 663</code></pre>
+          </figure>
+          <figure class="code-card">
+            <figcaption><strong>Reading time</strong> <code>saved/reading_time.csv</code></figcaption>
+            <pre><code>YYYY-MM-DD,seconds
+2026-12-25,312</code></pre>
+          </figure>
+        </div>
+        <p class="sources-note">Your name and user number live in <code>user.txt</code>. One progress line in <code>saved/latest.txt</code> matches each manga in the same order as <code>saved/list.txt</code>. The old three-part line <code>Name|Link|Source|</code> is still valid.</p>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="guide">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Guide</span>
+          <h2>Every menu item has a direct command.</h2>
+          <p>On first run, MQuicker asks your name and walks through a short starter list: keep a manga or skip it, then choose the chapter you are on. Run <code>python checker.py</code> with no command to open the numbered menu.</p>
+        </div>
+        <div class="commands">
+          <figure class="code-card">
+            <figcaption><strong>Commands on the revamp (3.1.0)</strong> <span class="badge next" style="position:static">Next release</span></figcaption>
+            <pre><code>python checker.py            interactive menu
+python checker.py all        show every manga and its latest chapter
+python checker.py new        show only manga with a new chapter
+python checker.py save       write results to saved/MMDDYY.txt
+python checker.py saved      open a saved results file
+python checker.py current    update the chapters you have read
+python checker.py add        add a manga (pick a site, then a match)
+python checker.py reanchor   move a manga to another site
+python checker.py delete     remove manga from your list
+python checker.py rate       rate your manga
+python checker.py primer     run the setup wizard again</code></pre>
+          </figure>
+          <div class="code-card">
+            <figcaption><strong>Options and status codes</strong> <span class="badge next" style="position:static">Next release</span></figcaption>
+            <div style="padding: 1.05rem 1.15rem;">
+              <ul class="opt-list">
+                <li><code>--help</code> — show every command and option</li>
+                <li><code>--version</code> — show the MQuicker version</li>
+                <li><code>--offline</code> — do not send usage data to Google Sheets</li>
+                <li><code>--no-browser</code> — do not open new <code>utd</code> chapters in a browser</li>
+                <li><code>MQUICKER_OFFLINE=1</code>, <code>MQUICKER_HOME=/path</code>, <code>NO_COLOR=1</code></li>
+              </ul>
+              <p style="margin:1.1rem 0 0.6rem;color:var(--text);font-size:0.9rem;font-weight:650;">Status codes are set for you</p>
+              <ul class="status-list">
+                <li><code>yts</code><span>yet to start — chapter is 0</span></li>
+                <li><code>wip</code><span>work in progress — between 0 and the latest</span></li>
+                <li><code>utd</code><span>up to date — on the latest, or you confirm you are current</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="sources-note">In the current release (main), the menu is simpler: 1 Show All, 2 Show New, 3 Save Results, 4 Change Current, 5 Add Manga, 6 Primer, 7 Rate, 8 Close. It asks you to type a status code and does not have <code>reanchor</code>, <code>saved</code>, <code>delete</code>, <code>--help</code>, or the new installers. Full details are in the <a href="https://github.com/JacobK233811/MQuicker/blob/revamp/open-issues/docs/USAGE.md">usage guide on the revamp branch</a>.</p>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Install</span>
+          <h2>Install MQuicker.</h2>
+          <p>MQuicker needs Python 3.9 or newer. The 3.1.0 revamp is still in review, so this page shows both what you can install today and what the one-step installers will do after the merge.</p>
+        </div>
+
+        <div class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v5M12 18h.01"/><path d="M10.3 3.9 2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <div><strong>The one-step installers are not in the current release yet.</strong> They live on the <a href="https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues">revamp/open-issues</a> branch and download from <code>main</code>, so they only work as described after the revamp merges. To use MQuicker today, follow <a href="#install-today">Install today</a> below.</div>
+        </div>
+
+        <div class="install-block" id="install-next">
+          <div class="block-head">
+            <h3>Next release — 3.1.0 revamp</h3>
+            <span class="badge next" style="position:static">In review, not merged</span>
+          </div>
+          <p class="block-intro">These installers replace Miniconda with Python's built-in <code>venv</code>. They install into <code>C:\MQuicker</code> on Windows and <code>~/MQuicker</code> on macOS and Linux. This is what the install steps on the site should become after the merge.</p>
+          <div class="os-grid">
+            <article class="card os-card">
+              <h4><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4v7.2H3V5.5zm8.5-1.7L21 2v9.2h-9.5V3.8zM3 12.8h7.5V20L3 18.5v-5.7zm8.5 0H21V22l-9.5-1.3v-7.9z"/></svg> Windows</h4>
+              <p>Open PowerShell in the downloaded MQuicker folder and run:</p>
+              <pre><code>powershell -ExecutionPolicy Bypass -File WindowsSetUp\setup.ps1</code></pre>
+              <p>Uses your existing Python. Creates a local environment, installs core and optional packages, and starts MQuicker. Later, start it with:</p>
+              <pre><code>powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\launch.ps1</code></pre>
+            </article>
+            <article class="card os-card">
+              <h4><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.7-1.8-3.3-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.2-.9-2.2-3.3zM14.2 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2-.5 2.8-1.3z"/></svg> macOS</h4>
+              <p>Open Terminal in the MQuicker folder and run:</p>
+              <pre><code>bash MacSetUp/setup.sh</code></pre>
+              <p>Installs to <code>~/MQuicker</code>, adds <code>~/launch.sh</code>, and copies <code>MQuicker.command</code> to your Desktop. Double-click it to start, or drag it to the Dock. Later you can also run <code>bash ~/launch.sh</code>.</p>
+            </article>
+            <article class="card os-card">
+              <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg> Linux</h4>
+              <p>Open a terminal in the MQuicker folder and run:</p>
+              <pre><code>bash LinuxSetUp/setup.sh</code></pre>
+              <p>Installs to <code>~/MQuicker</code> and adds <code>~/launch.sh</code>. Later, start it with <code>bash ~/launch.sh</code>.</p>
+            </article>
+          </div>
+          <figure class="code-card" style="margin-top:1.1rem">
+            <figcaption><strong>Manual install after the merge (any OS)</strong> <span class="badge next" style="position:static">Next release</span></figcaption>
+            <pre><code>git clone https://github.com/JacobK233811/MQuicker.git
+cd MQuicker
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r requirements-optional.txt   # needed for JavaScript sites
+python checker.py</code></pre>
+          </figure>
+        </div>
+
+        <div class="install-block" id="install-today">
+          <div class="block-head">
+            <h3>Install today — current release (main)</h3>
+            <span class="badge today" style="position:static">Available now</span>
+          </div>
+          <p class="block-intro">Today's release is the app in the <code>main</code> branch. It has the older look and a simpler menu, but it checks the same kind of reading list. Pick the path that fits you.</p>
+
+          <figure class="code-card" style="margin-bottom:1rem">
+            <figcaption><strong>Manual install with Python (Windows, macOS, Linux)</strong> <span class="badge today" style="position:static">Available now</span></figcaption>
+            <pre><code>git clone https://github.com/JacobK233811/MQuicker.git
+cd MQuicker
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python checker.py</code></pre>
+          </figure>
+
+          <details class="legacy">
+            <summary>Windows two-step installer (current release)</summary>
+            <div class="legacy-body">
+              <p>Run Step 1 in PowerShell. When it finishes, close the terminal, open a new PowerShell window, and run Step 2. To paste into PowerShell, use right click. Several Python windows open and close during Step 2 — that is a normal part of setup. Step 1 downloads the current release and installs Miniconda into <code>C:\MQuicker\PythonFiles</code>. Step 2 creates the environment, installs the packages, adds a desktop shortcut, and starts MQuicker.</p>
+              <div class="copy-row"><button class="copy-btn" type="button" data-copy="wstep1">Copy Step 1</button><button class="copy-btn" type="button" data-copy="wstep2">Copy Step 2</button></div>
+              <pre><code id="wstep1">cd c:\
+$url = 'https://github.com/JacobK233811/MQuicker/archive/refs/heads/MQuicker-minimal.zip'
+New-Item -ItemType Directory Zips
+$Dest = 'C:\Zips\MQ.zip'
+$web = New-Object -TypeName System.Net.WebClient
+$web.DownloadFile($url, $Dest)
+# New-Item -ItemType Directory Extracts
+$ExtractDir = 'C:\'
+
+$ExtShell = New-Object -ComObject Shell.Application
+$file = $ExtShell.Namespace($Dest).Items()
+$ExtShell.Namespace($ExtractDir).CopyHere($file)
+# cd MQuicker
+Rename-Item -Path .\MQuicker-MQuicker-minimal .\MQuicker
+rm -r Zips
+cd MQuicker
+
+# Credits to deto's Miniconda-Install GitHub repository
+$ErrorActionPreference = "Stop"
+
+# Name of application to install
+$AppName="Python, Pip, &amp; Conda"
+
+# Set your project's install directory name here
+$InstallDir="PythonFiles"
+
+# Dependencies installed with pip instead
+# Comment out the next line if no PyPi dependencies
+$PyPiPackage="-r requirements.txt"
+
+Write-Host -Foreground Green ("`nInstalling $AppName to "+(get-location).path+"\$InstallDir")
+
+rm "PythonFiles\.gitkeep"
+# Download Latest Miniconda Installer
+Write-Host -Foreground Green "`nDownloading Miniconda Installer...`n"
+
+(New-Object System.Net.WebClient).DownloadFile("https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe", "$pwd\Miniconda_Install.exe")
+
+# Install Python environment through Miniconda
+Write-Host "Installing Miniconda...`n"
+Start-Process Miniconda_Install.exe "/S /AddToPath=1 /D=$pwd\$InstallDir" -Wait
+
+# Cleanup
+Remove-Item "Miniconda_Install.exe"
+
+Write-Host -Foreground Green ("Close this shell, open a new one, and run the contents of setup2.ps1")
+# End Step 1</code></pre>
+              <pre><code id="wstep2">Set-ExecutionPolicy Unrestricted -Scope CurrentUser -Force
+cd c:\MQuicker\WindowsSetUp
+python -m venv mq
+.\mq\Scripts\activate
+Write-Host -Foreground Green ("`Please exercise patience as the following packages install.")
+pip install -r "..\requirements.txt"
+Invoke-Expression "ls $env:USERPROFILE\OneDrive\Desktop" -ErrorVariable isnotonedrive
+if (!$isnotonedrive) {mv ".\MQuicker - For Desktop.lnk" ($env:USERPROFILE + "\OneDrive\Desktop")} else {mv ".\MQuicker - For Desktop.lnk" ($env:USERPROFILE + "\Desktop")}
+Write-Host ("`nCongratulations on Setting Up MQuicker!!")
+cd ..
+python checker.py
+# End Step 2</code></pre>
+              <p class="helptext">Later, start MQuicker with <code>powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\launch.ps1</code>, or run the "MQuicker - For Desktop" shortcut on your Desktop.</p>
+            </div>
+          </details>
+
+          <details class="legacy">
+            <summary>Mac two-step installer (current release, no Python needed)</summary>
+            <div class="legacy-body">
+              <p>Open Terminal. On zsh, run the small "Allow comments" line first (not needed on bash). Run Step 1, close the terminal, open a new Terminal window, and run Step 2. Step 1 downloads the current release and installs Miniconda into <code>~/MQuicker/PythonFiles</code>. Step 2 creates the environment and installs the packages. On Apple Silicon the installer runs the Python packages with <code>arch -x86_64</code>.</p>
+              <div class="copy-row"><button class="copy-btn" type="button" data-copy="mcomment">Copy Allow Comments</button><button class="copy-btn" type="button" data-copy="mstep1">Copy Step 1</button><button class="copy-btn" type="button" data-copy="mstep2">Copy Step 2</button></div>
+              <pre><code id="mcomment">setopt interactivecomments</code></pre>
+              <pre><code id="mstep1">cd $HOME
+url='https://github.com/JacobK233811/MQuicker/archive/refs/heads/MQuicker-minimal.zip'
+mkdir Zips
+Dest=$HOME/Zips/MQ.zip
+
+curl $url -L -o $Dest
+
+ExtractDir=$HOME
+cd Zips
+unzip -q MQ.zip -d $ExtractDir
+cd ..
+rm -r Zips
+mv "./MQuicker-MQuicker-minimal" './MQuicker'
+cd MQuicker
+
+# Credits to detos Miniconda-Install GitHub repository
+set -e
+
+# Name of application to install
+AppName="Python, Pip, &amp; Conda"
+
+# Set your projects install directory name here
+InstallDir="PythonFiles"
+
+echo
+echo "Installing $AppName"
+echo
+echo "Installing into: $(pwd)/$InstallDir"
+echo
+
+# Miniconda doesnt work for directory structures with spaces
+if [[ $(pwd) == *" "* ]]
+then
+    echo "ERROR: Cannot install into a directory with a space in its path" &gt;&amp;2
+    echo "Exiting..."
+    echo
+    exit 1
+fi
+
+rm "PythonFiles/.gitkeep"
+# Test if new directory is empty.  Exit if it's not
+if [ -d $(pwd)/$InstallDir ]; then
+    if [ "$(ls -A $(pwd)/$InstallDir)" ]; then
+        echo "ERROR: Directory is not empty" &gt;&amp;2
+        echo "If you want to install into $(pwd)/$InstallDir, "
+        echo "clear the directory first and run this script again."
+        echo "Exiting..."
+        echo
+        exit 1
+    fi
+fi
+
+# Download and install Miniconda
+set +e
+curl "https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh" -o Miniconda_Install.sh
+if [ $? -ne 0 ]; then
+    curl "https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh" -o Miniconda_Install.sh
+fi
+set -e
+
+bash Miniconda_Install.sh -b -f -p $InstallDir
+
+# Cleanup
+rm Miniconda_Install.sh
+
+source "./PythonFiles/bin/activate"
+conda init zsh
+
+echo "Close this shell, open a new one, and run the contents of setup2.sh"
+# End Step 1</code></pre>
+              <pre><code id="mstep2">cd $HOME/MQuicker
+source "./PythonFiles/bin/activate"
+cd MacSetUp
+python3 -m venv mq
+source "./mq/bin/activate"
+python3 -m pip install -U pip
+python3 -m pip install -U setuptools
+echo -e "\033[1;33mPlease exercise patience as the following packages install.\033[0,0m"
+arch -x86_64 python3 -m pip install -r "../requirements.txt"
+mv "./launch.sh" $HOME
+echo "Congratulations on Setting Up MQuicker!!"
+cd ..
+arch -x86_64 python3 checker.py
+# End Step 2</code></pre>
+              <p class="helptext">Later, start MQuicker with <code>sh ~/launch.sh</code> (or <code>sh $HOME/launch.sh</code>).</p>
+            </div>
+          </details>
+
+          <details class="legacy">
+            <summary>Mac one-step installer (current release, Python users only)</summary>
+            <div class="legacy-body">
+              <p>For Mac users who already have Python. This uses <code>venv</code> instead of Miniconda, adds <code>~/launch.sh</code>, and starts MQuicker at the end.</p>
+              <div class="copy-row"><button class="copy-btn" type="button" data-copy="mstep3">Copy script</button></div>
+              <pre><code id="mstep3">cd $HOME
+url='https://github.com/JacobK233811/MQuicker/archive/refs/heads/MQuicker-minimal.zip'
+mkdir Zips
+Dest=$HOME/Zips/MQ.zip
+
+curl $url -L -o $Dest
+
+ExtractDir=$HOME
+cd Zips
+unzip -q MQ.zip -d $ExtractDir
+cd ..
+rm -r Zips
+mv "./MQuicker-MQuicker-minimal" './MQuicker'
+cd MQuicker
+
+cd $HOME/MQuicker/MacSetUp
+python3 -m venv mq
+source "./mq/bin/activate"
+python3 -m pip install -U pip
+python3 -m pip install -U setuptools
+echo -e "\033[1;33mPlease exercise patience as the following packages install.\033[0,0m"
+arch -x86_64 python3 -m pip install -r "../requirements.txt"
+mv "./launch.sh" $HOME
+echo "Congratulations on Setting Up MQuicker!!"
+cd ..
+arch -x86_64 python3 checker.py
+# End Step 1</code></pre>
+              <p class="helptext">Later, start MQuicker with <code>sh ~/launch.sh</code>.</p>
+            </div>
+          </details>
+          <p class="helptext" style="margin-top:0.8rem">On first start, choose <strong>Show All</strong> to see it work, then <strong>Primer</strong> (menu option 6) to set up your own list. The current release asks for a chapter and a status code (<code>yts</code>, <code>wip</code>, or <code>utd</code>) when you add a manga. See the <a href="https://github.com/JacobK233811/MQuicker/blob/main/README.md">current README</a> for source codes and details.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATE -->
+    <section id="update">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Update</span>
+          <h2>Keep your list when you update.</h2>
+          <p>An update replaces the program code. Your reading list, progress, and saved reports stay in <code>saved/</code>.</p>
+        </div>
+        <div class="data-grid">
+          <div class="card">
+            <span class="badge today" style="position:static;align-self:flex-start">Available now</span>
+            <h3>Update today's release by replacing <code>checker.py</code></h3>
+            <p>Today's release is one script. Download the latest <code>checker.py</code> from the repository and replace your copy:</p>
+            <ul class="helptext">
+              <li>Windows: save it as <code>C:\MQuicker\checker.py</code></li>
+              <li>Mac: save it as <code>~/MQuicker/checker.py</code></li>
+              <li>Manual install: replace <code>checker.py</code> in your MQuicker folder</li>
+            </ul>
+            <div class="copy-row" style="margin-top:0.4rem">
+              <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://raw.githubusercontent.com/JacobK233811/MQuicker/main/checker.py">Get latest checker.py</a>
+              <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://github.com/JacobK233811/MQuicker/blob/main/checker.py">View on GitHub</a>
+            </div>
+            <p class="helptext" style="margin-top:0.8rem">This site no longer hosts a copy of <code>checker.py</code>; it links to the repository. The <code>update.ps1</code> and <code>update.sh</code> scripts inside today's release download <code>checker.py</code> from this website, so use the repository link above until the next release is merged.</p>
+          </div>
+          <div class="card">
+            <span class="badge next" style="position:static;align-self:flex-start">Next release</span>
+            <h3>Update scripts on the revamp</h3>
+            <p>After the merge, each install folder has an updater that replaces only the code and keeps <code>saved/</code> untouched. It uses git when the folder is a git clone, and otherwise downloads the latest archive.</p>
+            <figure class="code-card" style="margin-top:0.5rem">
+              <pre><code># Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\update.ps1
+
+# macOS
+bash ~/MQuicker/MacSetUp/update.sh
+
+# Linux
+bash ~/MQuicker/LinuxSetUp/update.sh</code></pre>
+            </figure>
+            <p class="helptext" style="margin-top:0.8rem">Today these scripts exist on the revamp branch only. Running them from a current <code>main</code> copy will not update to the revamp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true" style="width:28px;height:28px;border-radius:8px">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7ee787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+            </span>
+            MQuicker
+          </div>
+          <p style="max-width:24rem;margin:0">Manga management at its finest. One list, one lookup per manga, and no busywork.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/JacobK233811/MQuicker">GitHub</a></li>
+          <li><a href="https://github.com/JacobK233811/MQuicker/blob/main/README.md">README</a></li>
+          <li><a href="https://github.com/JacobK233811/MQuicker/blob/revamp/open-issues/docs/USAGE.md">Usage guide</a></li>
+          <li><a href="https://github.com/JacobK233811/MQuicker/issues">Issues</a></li>
+          <li><a href="https://github.com/JacobK233811/MQuicker/blob/main/LICENSE">License (GPL-3.0)</a></li>
+          <li><a href="https://discord.gg/f7r8Emws8G">Discord</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>MQuicker is free software under the GNU GPL v3.0.</span>
+        <span>Data stays on your computer. Usage logging is optional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
