@@ -1,0 +1,15 @@
+name: item7 apply
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install beautifulsoup4
+      - run: python3 .item7/apply.py
