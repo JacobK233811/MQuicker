@@ -8,6 +8,8 @@ git clone https://github.com/JacobK233811/MQuicker.git && cd MQuicker && python3
 
 On Windows, activate from the folder that holds `.venv` (normally `MQuicker`): use `.venv\Scripts\activate` in Command Prompt, or `.\\.venv\\Scripts\\Activate.ps1` in PowerShell. Use these in place of `. .venv/bin/activate`. Needs Python 3. One-step installers are in review on [`revamp/open-issues`](https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues) and ship in the next release. Full steps, including the current Windows and Mac setup scripts: [jacobk233811.github.io/MQuicker](https://jacobk233811.github.io/MQuicker/#install). The two-step installers download the `MQuicker-minimal` branch, which does not have `source_finder.py` yet, so it lacks the 2026-12-27 finders for asura, MangaDex and InManga. Use the clone steps above for those three sources.
 
+To update, replace both `checker.py` and `source_finder.py`, or run `WindowsSetUp/update.ps1` on Windows or `MacSetUp/update.sh` on Mac; both files are needed because `checker.py` imports `source_finder.py`.
+
 Maintainer guide: see [docs/MAINTAINING.md](docs/MAINTAINING.md) for how the project fits together, how to add a source site, the rule for keeping the README and the site in step, and common fixes.
 
 Windows test guide for the three new finders (asura, MangaDex, InManga): [docs/WINDOWS-SMOKE-TEST.md](docs/WINDOWS-SMOKE-TEST.md).
