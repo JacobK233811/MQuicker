@@ -6,11 +6,13 @@
 git clone https://github.com/JacobK233811/MQuicker.git && cd MQuicker && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python checker.py
 ```
 
-On Windows, activate from the folder that holds `.venv` (normally `MQuicker`): use `.venv\Scripts\activate` in Command Prompt, or `.\\.venv\\Scripts\\Activate.ps1` in PowerShell. Use these in place of `. .venv/bin/activate`. Needs Python 3. One-step installers are in review on [`revamp/open-issues`](https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues) and ship in the next release. Full steps, including the current Windows and Mac setup scripts: [jacobk233811.github.io/MQuicker](https://jacobk233811.github.io/MQuicker/#install).
+On Windows, activate from the folder that holds `.venv` (normally `MQuicker`): use `.venv\Scripts\activate` in Command Prompt, or `.\\.venv\\Scripts\\Activate.ps1` in PowerShell. Use these in place of `. .venv/bin/activate`. Needs Python 3. One-step installers are in review on [`revamp/open-issues`](https://github.com/JacobK233811/MQuicker/tree/revamp/open-issues) and ship in the next release. Full steps, including the current Windows and Mac setup scripts: [jacobk233811.github.io/MQuicker](https://jacobk233811.github.io/MQuicker/#install). The two-step installers download the `MQuicker-minimal` branch, which does not have `source_finder.py` yet, so it lacks the 2026-12-27 finders for asura, MangaDex and InManga. Use the clone steps above for those three sources.
 
 Maintainer guide: see [docs/MAINTAINING.md](docs/MAINTAINING.md) for how the project fits together, how to add a source site, the rule for keeping the README and the site in step, and common fixes.
 
-<p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#Codes">supports web comics from</a> 11 sources listed under Source: Manganato, ReadMng, Mangakakalot, WordPress sites, MangaRead, LHTranslation, Asura Scans, Zero Scans, ManhuaScan, MangaDex, and InManga.</p>
+Windows test guide for the three new finders (asura, MangaDex, InManga): [docs/WINDOWS-SMOKE-TEST.md](docs/WINDOWS-SMOKE-TEST.md).
+
+<p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#codes">supports web comics from</a> 11 source codes listed under Source: Mangelo, ReadMng, Kakalot, WP, MR, lh, asura, Zero, ManhuaScan, MangaDex, and InManga. On 2026-12-27, 5 of the 11 work (WP, MR, asura, MangaDex and InManga); Mangelo, ReadMng, Kakalot, ManhuaScan and Zero do not work today. See <a href="docs/SOURCE-HEALTH.md">docs/SOURCE-HEALTH.md</a>.</p>
 
 When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</a>, follow the linked steps for your OS. All Windows Users should go through Two-Step Install, regardless of having Python. Mac Users should go through the Two-Step Install if they do not have Python and One-Step Install if they do. To join our Discord community, <a href="https://discord.gg/f7r8Emws8G">use this link</a>. Anyone there will happily help you with installation or discuss manga with you.
 
@@ -42,7 +44,7 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
   <li>yts = yet to start</li>
 </ul>
 
-### Source - There is a select list of supported manga sites that is continuously growing. Names are case-sensitive. Site status on 2026-12-27: [docs/SOURCE-HEALTH.md](docs/SOURCE-HEALTH.md).
+### Source - There is a select list of supported manga sites that is continuously growing. Names are case-sensitive.
 <ul>
   <li>manganato.com -> Mangelo</li>
   <li>readmng.com -> ReadMng</li>
@@ -56,6 +58,8 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
   <li>mangadex.org -> MangaDex</li>
   <li>inmanga.com -> InManga</li>
  </ul>
+
+Status on 2026-12-27 ([docs/SOURCE-HEALTH.md](docs/SOURCE-HEALTH.md)): **WP, MR, asura, MangaDex and InManga work** in the code. **Mangelo, ReadMng, Kakalot, ManhuaScan and Zero do not work today**: the site is down, the site is for sale, or the address goes to a news site. **lh** loads in a browser, but it has one 2021 post only and the old `a.chapter` selector is still in the code. Two WP addresses need a decision from Jacob: muheroacademia.com is a "domain for sale" page, and mangaeffect.com redirects to www.mangaread.org.
  
 <h3>Tier - My personal rankings of the "starter pack" manga as seen in <a href="tier.txt">tier.txt</a>. Intended to help selective new readers choose only the best. Found as (#) in manga names.</h3>
 <ol>
