@@ -9,6 +9,7 @@ import gspread
 import webbrowser
 from google.auth.exceptions import TransportError
 from cryptography.fernet import Fernet
+import source_finder
 
 # Modules for dynamic JS websites
 from PyQt5 import QtCore, QtWidgets, QtWebEngineWidgets
@@ -291,6 +292,10 @@ def manga_strip(manga):
 
     # Finder function enables one line to check any new properly defined list item (see line 16 comment)
     latest_chapter, link = finder(webpage_request, element, method)
+    if latest_chapter == "-1" and manga[2] == "asura":
+        found = source_finder.asura_chapter_links(webpage_request.content, source_url)
+        if found is not None:
+            latest_chapter, link = found
 
     # In case it is a local reference to the chapter page (as with MangaDex)
     if link[:8] != "https://":
@@ -447,8 +452,15 @@ class WebPage(QtWebEngineWidgets.QWebEnginePage):
             title_of = soupy.find("title").text
             elem_clas = lambda src: soupy.find(source_elements[src], class_=source_methods[src]).a
 
+            page_url = self.url().toString()
+            found = None
             if "Asura" in title_of:
-                tag = elem_clas("asura")
+                block = soupy.find(source_elements["asura"], class_=source_methods["asura"])
+                tag = block.a if block is not None else None
+                if tag is None:
+                    found = source_finder.asura_chapter_links(html, page_url)
+                    if found is None:
+                        raise AttributeError("asura chapter list not found")
             elif "InManga" in title_of:
                 tag = elem_clas("InManga")
                 # presently dysfunctional due to slow page load               
@@ -456,9 +468,12 @@ class WebPage(QtWebEngineWidgets.QWebEnginePage):
             else:
                 tag = soupy.find(source_elements["WP"], class_=source_methods["WP"]).a
 
-            chapter_num = num_puller(tag.text)[0]
+            if found is not None:
+                chapter_num, chapter_link = found
+            else:
+                chapter_num = num_puller(tag.text)[0]
+                chapter_link = tag.attrs["href"]
             dynamic_chapters.append(chapter_num)
-            chapter_link = tag.attrs["href"]
             index_ = dynamic_indexes[dynamic_run_count]
 
             try:
