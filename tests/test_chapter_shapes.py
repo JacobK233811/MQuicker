@@ -53,5 +53,20 @@ class MangaDexShapeTests(unittest.TestCase):
                 fixture("asura_new.html"), "https://mangadex.org/title/x/"))
 
 
+class InMangaShapeTests(unittest.TestCase):
+    def test_chap_list_takes_last_option_and_builds_link(self):
+        html = fixture("inmanga_chap_list.html")
+        url = "https://inmanga.com/ver/manga/One-Piece/1201/70a3be08-5df2-4f5e-a624-103d957da5c9"
+        found = source_finder.inmanga_chap_list(html, url)
+        self.assertEqual(
+            found,
+            (1202, "https://inmanga.com/ver/manga/One-Piece/1202/5ac0f206-5483-40b9-b581-ad5a4a04a2d7"))
+
+    def test_page_without_chap_list_returns_none(self):
+        self.assertIsNone(
+            source_finder.inmanga_chap_list(
+                fixture("asura_old.html"), "https://inmanga.com/ver/manga/x/"))
+
+
 if __name__ == "__main__":
     unittest.main()

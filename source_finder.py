@@ -7,6 +7,8 @@ longer use the shape the app looks for:
   instead of <div class="eph-num">.
 - MangaDex: chapters are <a class="chapter-grid"> links to /chapter/<uuid>;
   the chapter label is in <span class="chapter-link">.
+- InManga: the chapter list is <select id="ChapList"> with one <option>
+  per chapter (value is the chapter id, text is the chapter number).
 
 Each function takes the page HTML and the page URL, and returns
 (chapter, link) or None when the page does not have that shape.
@@ -68,3 +70,28 @@ def mangadex_chapter_links(html, url):
         if best is None or number > best[0]:
             best = (number, urljoin(url, href))
     return best
+
+
+def inmanga_chap_list(html, url):
+    """InManga: newest chapter from the select#ChapList options."""
+    soup = BeautifulSoup(html, "html.parser")
+    select = soup.find("select", id="ChapList")
+    if select is None:
+        return None
+    options = select.find_all("option")
+    if not options:
+        return None
+    last = options[-1]
+    number = _number(last.get_text(" ", strip=True))
+    chapter_id = (last.get("value") or "").strip()
+    if number is None:
+        return None
+    parts = urlparse(url)
+    segments = [part for part in parts.path.split("/") if part]
+    # Reader page: /ver/manga/<name>/<chapter>/<chapter id>
+    if chapter_id and len(segments) >= 3 and segments[:2] == ["ver", "manga"]:
+        name = segments[2]
+        link = f"{parts.scheme}://{parts.netloc}/ver/manga/{name}/{number}/{chapter_id}"
+    else:
+        link = url
+    return number, link

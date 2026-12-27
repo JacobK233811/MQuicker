@@ -466,7 +466,9 @@ class WebPage(QtWebEngineWidgets.QWebEnginePage):
                 if found is None:
                     raise AttributeError("MangaDex chapter list not found")
             elif "InManga" in title_of:
-                tag = elem_clas("InManga")
+                found = source_finder.inmanga_chap_list(html, page_url)
+                if found is None:
+                    tag = elem_clas("InManga")
                 # presently dysfunctional due to slow page load               
 
             else:
