@@ -9,6 +9,8 @@ Two checks were run on the same day:
 
 Read only: no site code was changed today. Any change to a domain or a selector needs Jacob's yes first.
 
+Domain re-check for Kakalot, Zero and asura on 2026-12-27, with plain requests and a real browser: [docs/ADDRESS-CHECKS.md](ADDRESS-CHECKS.md).
+
 ## Results
 
 | Site (source code) | Address used | Date checked | Plain fetch result | Browser result (real page load) | What to fix if it fails | Matches the code now (2026-12-27) |
