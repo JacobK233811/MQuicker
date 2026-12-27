@@ -42,7 +42,7 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
   <li>yts = yet to start</li>
 </ul>
 
-### Source - There is a select list of supported manga sites that is continuously growing. Names are case-sensitive.
+### Source - There is a select list of supported manga sites that is continuously growing. Names are case-sensitive. Site status on 2026-12-27: [docs/SOURCE-HEALTH.md](docs/SOURCE-HEALTH.md).
 <ul>
   <li>manganato.com -> Mangelo</li>
   <li>readmng.com -> ReadMng</li>
