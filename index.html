@@ -214,19 +214,19 @@
             <tbody>
               <tr><td><code>Mangelo</code></td><td>manganato.com</td><td><span class="pill static">HTML</span></td></tr>
               <tr><td><code>ReadMng</code></td><td>readmng.com</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>Kakalot</code></td><td>mangkakalot.com</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>WP</code></td><td>manhuaplus.com, pmscans.com, isekaiscanmanga.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>Kakalot</code></td><td>mangakakalot.tv</td><td><span class="pill static">HTML</span></td></tr>
+              <tr><td><code>WP</code></td><td>manhuaplus.com, pmscans.com, isekaiscanmanga.com, mangaeffect.com, muheroacademia.com, mangalogy.com, manhwaworld.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
               <tr><td><code>MR</code></td><td>mangaread.org, mangaeffect.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
               <tr><td><code>lh</code></td><td>lhtranslation.net</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>asura</code></td><td>asurascanz.com</td><td><span class="pill js">JavaScript</span></td></tr>
-              <tr><td><code>Zero</code></td><td>zeroscans.com</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>asura</code></td><td>asurascans.com</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>Zero</code></td><td>zscans.com, leviatanscans.com</td><td><span class="pill js">JavaScript</span></td></tr>
               <tr><td><code>ManhuaScan</code></td><td>manhuascan.com</td><td><span class="pill static">HTML</span></td></tr>
               <tr><td><code>MangaDex</code></td><td>mangadex.org (public API)</td><td><span class="pill api">Public API</span></td></tr>
               <tr><td><code>InManga</code></td><td>inmanga.com</td><td><span class="pill js">JavaScript</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="sources-note">JavaScript sites need the optional packages from <code>requirements-optional.txt</code> (PyQt5 and PyQtWebEngine). Without them, MQuicker reports those entries as failed and still checks the other sites. Today's release already has codes for these sources inside its single script. The revamp replaces that scraper with one plug-in per site and fixes live site layouts: Asura moves to asurascanz.com with new selectors, WordPress search uses the current markup, and MangaDex uses its public API.</p>
+        <p class="sources-note">JavaScript sites need the optional packages from <code>requirements-optional.txt</code> (PyQt5 and PyQtWebEngine). Without them, MQuicker reports those entries as failed and still checks the other sites. Today's release already has codes for these sources inside its single script. The revamp replaces that scraper with one plug-in per site and fixes live site layouts: the revamp's Asura plug-in targets asurascanz.com with new selectors, while today's release and saved/list.txt use asurascans.com; WordPress search uses the current markup, and MangaDex uses its public API.</p>
       </div>
     </section>
 
@@ -382,6 +382,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python checker.py</code></pre>
           </figure>
+          <p class="helptext" style="margin-top:0.8rem">On Windows, activate with <code>.venv\Scripts\activate</code> in Command Prompt or <code>.\.venv\Scripts\Activate.ps1</code> in PowerShell instead of <code>source .venv/bin/activate</code>.</p>
 
           <details class="legacy">
             <summary>Windows two-step installer (current release)</summary>
