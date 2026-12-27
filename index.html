@@ -612,7 +612,7 @@ arch -x86_64 python3 checker.py
               <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://raw.githubusercontent.com/JacobK233811/MQuicker/main/source_finder.py">Get latest source_finder.py</a>
               <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://github.com/JacobK233811/MQuicker/blob/main/checker.py">View on GitHub</a>
             </div>
-            <p class="helptext" style="margin-top:0.8rem">This site no longer hosts a copy of <code>checker.py</code>; it links to the repository. Do not use <code>update.ps1</code> or <code>update.sh</code> in today's release yet: they download <code>checker.py</code> only and do not add <code>source_finder.py</code>, so the app does not start after that update. Use the links above until the next release is merged.</p>
+            <p class="helptext" style="margin-top:0.8rem">This site no longer hosts a copy of <code>checker.py</code>; it links to the repository. The <code>update.ps1</code> (Windows) and <code>update.sh</code> (Mac) scripts in today's release download both <code>checker.py</code> and <code>source_finder.py</code>. Both files are needed: the app does not start without <code>source_finder.py</code>.</p>
           </div>
           <div class="card">
             <span class="badge next" style="position:static;align-self:flex-start">Next release</span>
@@ -628,7 +628,7 @@ bash ~/MQuicker/MacSetUp/update.sh
 # Linux
 bash ~/MQuicker/LinuxSetUp/update.sh</code></pre>
             </figure>
-            <p class="helptext" style="margin-top:0.8rem">These three scripts exist on the revamp branch. Today's <code>main</code> has <code>update.ps1</code> (Windows) and <code>update.sh</code> (Mac) only, and they replace <code>checker.py</code> only. Running any of them from a current <code>main</code> copy will not update to the revamp.</p>
+            <p class="helptext" style="margin-top:0.8rem">These three scripts exist on the revamp branch. Today's <code>main</code> has <code>update.ps1</code> (Windows) and <code>update.sh</code> (Mac) only, and they replace <code>checker.py</code> and <code>source_finder.py</code>. Running any of them from a current <code>main</code> copy will not update to the revamp.</p>
           </div>
         </div>
       </div>
