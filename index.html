@@ -56,10 +56,10 @@
             <a class="btn btn-ghost" href="https://github.com/JacobK233811/MQuicker">View on GitHub</a>
           </div>
           <ul class="hero-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> 11 site plug-ins</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> 11 source codes (5 work today)</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> One lookup per manga</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Plain-text data you own</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Python 3.9+</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Python 3</li>
           </ul>
         </div>
         <div class="hero-art">
@@ -203,30 +203,32 @@
       <div class="wrap">
         <div class="section-head">
           <span class="kicker">Supported sites</span>
-          <h2>11 site plug-ins, one for each source.</h2>
-          <p>Each source is one plug-in file in <code>mquicker/sites/</code>. Source names are case-sensitive in the data files. In the menus, pick a source by number or by code.</p>
+          <h2>11 source codes. Five work today.</h2>
+          <p>In the 3.1.0 revamp (in review), each source is one plug-in file in <code>mquicker/sites/</code>. In today's release (main), all 11 source codes are inside one script, <code>checker.py</code>. Source names are case-sensitive in the data files. On the revamp menus, pick a source by number or by code.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th scope="col">Code</th><th scope="col">Websites</th><th scope="col">How it loads</th></tr>
+              <tr><th scope="col">Code</th><th scope="col">Websites</th><th scope="col">How it loads</th><th scope="col">Works today (2026-12-27)</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>Mangelo</code></td><td>manganato.com</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>ReadMng</code></td><td>readmng.com</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>Kakalot</code></td><td>mangakakalot.tv</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>WP</code></td><td>manhuaplus.com, pmscans.com, isekaiscanmanga.com, mangaeffect.com, muheroacademia.com, mangalogy.com, manhwaworld.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
-              <tr><td><code>MR</code></td><td>mangaread.org, mangaeffect.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td></tr>
-              <tr><td><code>lh</code></td><td>lhtranslation.net</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>asura</code></td><td>asurascans.com</td><td><span class="pill js">JavaScript</span></td></tr>
-              <tr><td><code>Zero</code></td><td>zscans.com, leviatanscans.com</td><td><span class="pill js">JavaScript</span></td></tr>
-              <tr><td><code>ManhuaScan</code></td><td>manhuascan.com</td><td><span class="pill static">HTML</span></td></tr>
-              <tr><td><code>MangaDex</code></td><td>mangadex.org (public API)</td><td><span class="pill api">Public API</span></td></tr>
-              <tr><td><code>InManga</code></td><td>inmanga.com</td><td><span class="pill js">JavaScript</span></td></tr>
+              <tr><td><code>Mangelo</code></td><td>manganato.com</td><td><span class="pill static">HTML</span></td><td>No — site is down</td></tr>
+              <tr><td><code>ReadMng</code></td><td>readmng.com</td><td><span class="pill static">HTML</span></td><td>No — site is for sale</td></tr>
+              <tr><td><code>Kakalot</code></td><td>mangakakalot.tv</td><td><span class="pill static">HTML</span></td><td>No — address goes to a news site</td></tr>
+              <tr><td><code>WP</code></td><td>manhuaplus.com, pmscans.com, isekaiscanmanga.com, mangaeffect.com, muheroacademia.com, mangalogy.com, manhwaworld.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span></td><td>Yes</td></tr>
+              <tr><td><code>MR</code></td><td>mangaread.org, mangaeffect.com, and other WordPress sites</td><td><span class="pill js">JavaScript</span> (revamp); page request (main)</td><td>Yes</td></tr>
+              <tr><td><code>lh</code></td><td>lhtranslation.net</td><td><span class="pill static">HTML</span></td><td>No — one 2021 post only</td></tr>
+              <tr><td><code>asura</code></td><td>asurascans.com</td><td><span class="pill js">JavaScript</span></td><td>Yes</td></tr>
+              <tr><td><code>Zero</code></td><td>zscans.com, leviatanscans.com</td><td><span class="pill js">JavaScript</span></td><td>No — both addresses are down</td></tr>
+              <tr><td><code>ManhuaScan</code></td><td>manhuascan.com</td><td><span class="pill static">HTML</span></td><td>No — address goes to a news site</td></tr>
+              <tr><td><code>MangaDex</code></td><td>mangadex.org</td><td><span class="pill js">JavaScript</span> (main); <span class="pill api">Public API</span> (revamp)</td><td>Yes</td></tr>
+              <tr><td><code>InManga</code></td><td>inmanga.com</td><td><span class="pill js">JavaScript</span></td><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="sources-note">JavaScript sites need the optional packages from <code>requirements-optional.txt</code> (PyQt5 and PyQtWebEngine). Without them, MQuicker reports those entries as failed and still checks the other sites. Today's release already has codes for these sources inside its single script. The revamp replaces that scraper with one plug-in per site and fixes live site layouts: the revamp's Asura plug-in targets asurascanz.com with new selectors, while today's release and saved/list.txt use asurascans.com; WordPress search uses the current markup, and MangaDex uses its public API.</p>
+        <p class="sources-note">Checked on 2026-12-27: <strong>WP, MR, asura, MangaDex and InManga work</strong>. <strong>Mangelo, ReadMng, Kakalot, ManhuaScan and Zero do not work today</strong>: the site is down, the site is for sale, or the address goes to a news site. <strong>lh</strong> loads in a browser, but it has one 2021 post only and the app's <code>a.chapter</code> selector does not match its new page. Two WP addresses need a decision from Jacob: muheroacademia.com is a "domain for sale" page, and mangaeffect.com redirects to www.mangaread.org. Full results: <a href="https://github.com/JacobK233811/MQuicker/blob/main/docs/SOURCE-HEALTH.md">docs/SOURCE-HEALTH.md</a> on main.</p>
+        <p class="sources-note">JavaScript sites use PyQt5 and PyQtWebEngine. In today's release these packages are in <code>requirements.txt</code>; in the revamp they are in <code>requirements-optional.txt</code>. Without them, MQuicker reports those entries as failed and still checks the other sites. The revamp replaces the single script with one plug-in per site: its Asura plug-in targets asurascanz.com with new selectors, while today's release and saved/list.txt use asurascans.com. Since 2026-12-27, main has three new finders in <code>source_finder.py</code> for the current asura, MangaDex and InManga pages; the revamp's MangaDex plug-in uses the public API, and today's release reads the MangaDex page in the app's browser window.</p>
+        <p class="sources-note">Windows test guide for the three new finders (asura, MangaDex, InManga): <a href="https://github.com/JacobK233811/MQuicker/blob/main/docs/WINDOWS-SMOKE-TEST.md">docs/WINDOWS-SMOKE-TEST.md</a> on main.</p>
       </div>
     </section>
 
@@ -243,7 +245,7 @@
             <figcaption><strong>Reading list</strong> <code>saved/list.txt</code></figcaption>
             <pre><code>Name|Link|Source|SiteTitle|
 Solo Leveling (1)|https://www.asurascans.com/manga/4569947261-solo-leveling/|asura|Solo Leveling|
-Kingdom|https://www.readmng.com/kingdom|ReadMng|Kingdom|</code></pre>
+The Great Mage Returns After 4000 Years|https://www.mangaread.org/manga/the-great-mage-returns-after-4000-years/|MR|The Great Mage Returns After 4000 Years|</code></pre>
           </figure>
           <figure class="code-card">
             <figcaption><strong>Progress</strong> <code>saved/latest.txt</code></figcaption>
@@ -253,7 +255,7 @@ Kingdom|https://www.readmng.com/kingdom|ReadMng|Kingdom|</code></pre>
           </figure>
           <figure class="code-card">
             <figcaption><strong>Saved check report</strong> <code>saved/MMDDYY.txt</code></figcaption>
-            <pre><code>NEW Solo Leveling: 150 -&gt; 151 [Asura Scans] + Link: https://www.asurascans.com/comics/.../chapter-151
+            <pre><code>NEW Solo Leveling: 199 -&gt; 200 [Asura Scans] + Link: https://asurascans.com/comics/solo-leveling-6e0e08db/chapter/200
 
 Kingdom: 663 -&gt; 663</code></pre>
           </figure>
@@ -319,7 +321,7 @@ python checker.py primer     run the setup wizard again</code></pre>
         <div class="section-head">
           <span class="kicker">Install</span>
           <h2>Install MQuicker.</h2>
-          <p>MQuicker needs Python 3.9 or newer. The 3.1.0 revamp is still in review, so this page shows both what you can install today and what the one-step installers will do after the merge.</p>
+          <p>The 3.1.0 revamp needs Python 3.9 or newer. Today's release (main) needs Python 3. The 3.1.0 revamp is still in review, so this page shows both what you can install today and what the one-step installers will do after the merge.</p>
         </div>
 
         <div class="notice">
@@ -383,6 +385,7 @@ pip install -r requirements.txt
 python checker.py</code></pre>
           </figure>
           <p class="helptext" style="margin-top:0.8rem">On Windows, activate with <code>.venv\Scripts\activate</code> in Command Prompt or <code>.\.venv\Scripts\Activate.ps1</code> in PowerShell instead of <code>source .venv/bin/activate</code>.</p>
+          <p class="helptext" style="margin-top:0.8rem"><strong>Note:</strong> the Windows two-step, Mac two-step and Mac one-step installers below download the <code>MQuicker-minimal</code> branch. That branch has no <code>source_finder.py</code> yet, so it does not include the new finders from 2026-12-27 for asura, MangaDex and InManga. Use the manual install from <code>main</code> above for those three sources. Windows test guide: <a href="https://github.com/JacobK233811/MQuicker/blob/main/docs/WINDOWS-SMOKE-TEST.md">docs/WINDOWS-SMOKE-TEST.md</a>.</p>
 
           <details class="legacy">
             <summary>Windows two-step installer (current release)</summary>
@@ -597,18 +600,19 @@ arch -x86_64 python3 checker.py
         <div class="data-grid">
           <div class="card">
             <span class="badge today" style="position:static;align-self:flex-start">Available now</span>
-            <h3>Update today's release by replacing <code>checker.py</code></h3>
-            <p>Today's release is one script. Download the latest <code>checker.py</code> from the repository and replace your copy:</p>
+            <h3>Update today's release: replace <code>checker.py</code> and <code>source_finder.py</code></h3>
+            <p>Today's release has two files since 2026-12-27. <code>checker.py</code> imports <code>source_finder.py</code>, so you need both. Download both files from the repository and replace your copies, or run <code>git pull</code> in a git clone:</p>
             <ul class="helptext">
-              <li>Windows: save it as <code>C:\MQuicker\checker.py</code></li>
-              <li>Mac: save it as <code>~/MQuicker/checker.py</code></li>
-              <li>Manual install: replace <code>checker.py</code> in your MQuicker folder</li>
+              <li>Windows: save them as <code>C:\MQuicker\checker.py</code> and <code>C:\MQuicker\source_finder.py</code></li>
+              <li>Mac: save them as <code>~/MQuicker/checker.py</code> and <code>~/MQuicker/source_finder.py</code></li>
+              <li>Manual install: replace both files in your MQuicker folder</li>
             </ul>
             <div class="copy-row" style="margin-top:0.4rem">
               <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://raw.githubusercontent.com/JacobK233811/MQuicker/main/checker.py">Get latest checker.py</a>
+              <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://raw.githubusercontent.com/JacobK233811/MQuicker/main/source_finder.py">Get latest source_finder.py</a>
               <a class="btn btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.86rem" href="https://github.com/JacobK233811/MQuicker/blob/main/checker.py">View on GitHub</a>
             </div>
-            <p class="helptext" style="margin-top:0.8rem">This site no longer hosts a copy of <code>checker.py</code>; it links to the repository. The <code>update.ps1</code> and <code>update.sh</code> scripts inside today's release download <code>checker.py</code> from this website, so use the repository link above until the next release is merged.</p>
+            <p class="helptext" style="margin-top:0.8rem">This site no longer hosts a copy of <code>checker.py</code>; it links to the repository. Do not use <code>update.ps1</code> or <code>update.sh</code> in today's release yet: they download <code>checker.py</code> only and do not add <code>source_finder.py</code>, so the app does not start after that update. Use the links above until the next release is merged.</p>
           </div>
           <div class="card">
             <span class="badge next" style="position:static;align-self:flex-start">Next release</span>
@@ -624,7 +628,7 @@ bash ~/MQuicker/MacSetUp/update.sh
 # Linux
 bash ~/MQuicker/LinuxSetUp/update.sh</code></pre>
             </figure>
-            <p class="helptext" style="margin-top:0.8rem">Today these scripts exist on the revamp branch only. Running them from a current <code>main</code> copy will not update to the revamp.</p>
+            <p class="helptext" style="margin-top:0.8rem">These three scripts exist on the revamp branch. Today's <code>main</code> has <code>update.ps1</code> (Windows) and <code>update.sh</code> (Mac) only, and they replace <code>checker.py</code> only. Running any of them from a current <code>main</code> copy will not update to the revamp.</p>
           </div>
         </div>
       </div>
@@ -647,6 +651,7 @@ bash ~/MQuicker/LinuxSetUp/update.sh</code></pre>
           <li><a href="https://github.com/JacobK233811/MQuicker">GitHub</a></li>
           <li><a href="https://github.com/JacobK233811/MQuicker/blob/main/README.md">README</a></li>
           <li><a href="https://github.com/JacobK233811/MQuicker/blob/revamp/open-issues/docs/USAGE.md">Usage guide</a></li>
+          <li><a href="https://github.com/JacobK233811/MQuicker/blob/main/docs/WINDOWS-SMOKE-TEST.md">Windows test guide</a></li>
           <li><a href="https://github.com/JacobK233811/MQuicker/issues">Issues</a></li>
           <li><a href="https://github.com/JacobK233811/MQuicker/blob/main/LICENSE">License (GPL-3.0)</a></li>
           <li><a href="https://discord.gg/f7r8Emws8G">Discord</a></li>
