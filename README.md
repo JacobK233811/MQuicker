@@ -44,12 +44,12 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
 <ul>
   <li>manganato.com -> Mangelo</li>
   <li>readmng.com -> ReadMng</li>
-  <li>mangkakalot.com -> Kakalot</li>
-  <li>pmscans.com & manhuaplus.com & isekaiscanmanga.com & mangarock.com & mangaeffect.com & muheroacademia.com & mangalogy.com & manhwaworld.com-> WP</li>
+  <li>mangakakalot.tv -> Kakalot</li>
+  <li>pmscans.com & manhuaplus.com & isekaiscanmanga.com & mangaeffect.com & muheroacademia.com & mangalogy.com & manhwaworld.com-> WP</li>
   <li>mangaread.org & mangaeffect.com & other WordPress sites -> MR</li>
   <li>lhtranslation.net -> lh</li>
   <li>asurascans.com -> asura</li>
-  <li>zeroscans.com & leviatanscans.com -> Zero</li>
+  <li>zscans.com & leviatanscans.com -> Zero</li>
   <li>manhuascan.com -> ManhuaScan</li>
   <li>mangadex.org -> MangaDex</li>
   <li>inmanga.com -> InManga</li>
