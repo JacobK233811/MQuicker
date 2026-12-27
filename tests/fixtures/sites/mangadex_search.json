@@ -1,0 +1,14 @@
+{
+  "result": "ok",
+  "response": "collection",
+  "data": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "type": "manga",
+      "attributes": {
+        "title": {"en": "Demo Story"},
+        "altTitles": []
+      }
+    }
+  ]
+}
