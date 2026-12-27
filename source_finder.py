@@ -5,6 +5,8 @@ longer use the shape the app looks for:
 
 - asura: new comic pages link chapters as /comics/<slug>/chapter/<number>
   instead of <div class="eph-num">.
+- MangaDex: chapters are <a class="chapter-grid"> links to /chapter/<uuid>;
+  the chapter label is in <span class="chapter-link">.
 
 Each function takes the page HTML and the page URL, and returns
 (chapter, link) or None when the page does not have that shape.
@@ -17,6 +19,7 @@ from bs4 import BeautifulSoup
 
 ASURA_CHAPTER_HREF = re.compile(
     r"/comics/(?P<slug>[^/]+)/chapter/(?P<number>\d+(?:\.\d+)?)(?:[#?].*)?$")
+MANGADEX_CHAPTER_HREF = re.compile(r"/chapter/[0-9A-Fa-f-]{8,}")
 
 
 def _number(text):
@@ -46,3 +49,22 @@ def asura_chapter_links(html, url):
     if best is None:
         return None
     return _number(best[1]), best[2]
+
+
+def mangadex_chapter_links(html, url):
+    """MangaDex: highest chapter from a.chapter-grid rows with span.chapter-link."""
+    soup = BeautifulSoup(html, "html.parser")
+    best = None
+    for link in soup.select("a.chapter-grid[href]"):
+        href = link["href"]
+        if not MANGADEX_CHAPTER_HREF.search(href):
+            continue
+        label = link.select_one("span.chapter-link")
+        if label is None:
+            continue
+        number = _number(label.get_text(" ", strip=True))
+        if number is None:
+            continue
+        if best is None or number > best[0]:
+            best = (number, urljoin(url, href))
+    return best

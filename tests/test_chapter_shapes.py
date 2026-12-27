@@ -38,5 +38,20 @@ class AsuraShapeTests(unittest.TestCase):
         self.assertIn("432", tag.text)
 
 
+class MangaDexShapeTests(unittest.TestCase):
+    def test_chapter_grid_finds_highest_chapter_link(self):
+        html = fixture("mangadex_chapters.html")
+        found = source_finder.mangadex_chapter_links(
+            html, "https://mangadex.org/title/a2c1d849-af05-4bbc-b2a7-866ebb10331f/")
+        self.assertEqual(
+            found,
+            (12, "https://mangadex.org/chapter/c86e006a-6a9f-4b4d-b61b-b79819087189"))
+
+    def test_page_without_chapter_grid_returns_none(self):
+        self.assertIsNone(
+            source_finder.mangadex_chapter_links(
+                fixture("asura_new.html"), "https://mangadex.org/title/x/"))
+
+
 if __name__ == "__main__":
     unittest.main()

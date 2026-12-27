@@ -461,6 +461,10 @@ class WebPage(QtWebEngineWidgets.QWebEnginePage):
                     found = source_finder.asura_chapter_links(html, page_url)
                     if found is None:
                         raise AttributeError("asura chapter list not found")
+            elif "MangaDex" in title_of:
+                found = source_finder.mangadex_chapter_links(html, page_url)
+                if found is None:
+                    raise AttributeError("MangaDex chapter list not found")
             elif "InManga" in title_of:
                 tag = elem_clas("InManga")
                 # presently dysfunctional due to slow page load               
