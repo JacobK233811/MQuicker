@@ -10,7 +10,7 @@ On Windows, activate from the folder that holds `.venv` (normally `MQuicker`): u
 
 Maintainer guide: see [docs/MAINTAINING.md](docs/MAINTAINING.md) for how the project fits together, how to add a source site, the rule for keeping the README and the site in step, and common fixes.
 
-<p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#Codes">supports web comics from</a> Zero and Leviatan Scans, LHTranslation, Asura Scans, Isekais Scans, and more.</p>
+<p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#Codes">supports web comics from</a> 11 sources listed under Source: Manganato, ReadMng, Mangakakalot, WordPress sites, MangaRead, LHTranslation, Asura Scans, Zero Scans, ManhuaScan, MangaDex, and InManga.</p>
 
 When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</a>, follow the linked steps for your OS. All Windows Users should go through Two-Step Install, regardless of having Python. Mac Users should go through the Two-Step Install if they do not have Python and One-Step Install if they do. To join our Discord community, <a href="https://discord.gg/f7r8Emws8G">use this link</a>. Anyone there will happily help you with installation or discuss manga with you.
 
@@ -47,7 +47,7 @@ Windows Users who use the Two-Step Powershell Install can run in one click! Two-
   <li>manganato.com -> Mangelo</li>
   <li>readmng.com -> ReadMng</li>
   <li>mangakakalot.tv -> Kakalot</li>
-  <li>pmscans.com & manhuaplus.com & isekaiscanmanga.com & mangaeffect.com & muheroacademia.com & mangalogy.com & manhwaworld.com-> WP</li>
+  <li>pmscans.com & manhuaplus.com & isekaiscanmanga.com & mangaeffect.com & muheroacademia.com & mangalogy.com & manhwaworld.com & other WordPress sites -> WP</li>
   <li>mangaread.org & mangaeffect.com & other WordPress sites -> MR</li>
   <li>lhtranslation.net -> lh</li>
   <li>asurascans.com -> asura</li>
