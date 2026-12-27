@@ -12,11 +12,11 @@ Maintainer guide: see [docs/MAINTAINING.md](docs/MAINTAINING.md) for how the pro
 
 <p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#Codes">supports web comics from</a> Zero and Leviatan Scans, LHTranslation, Asura Scans, Isekais Scans, and more.</p>
 
-When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</a>, follow the linked steps for your OS. All Windows Users should go through Two-Step Install, regardless of having Python. Mac Users should go through the Two-Step Install if they do not have Python and One-Step Install if they do. To join our Discord community, <a href="https://discord.gg/f7r8Emws8G">use this link</a>. Anyone there will happly help you with installation or discuss manga with you.
+When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</a>, follow the linked steps for your OS. All Windows Users should go through Two-Step Install, regardless of having Python. Mac Users should go through the Two-Step Install if they do not have Python and One-Step Install if they do. To join our Discord community, <a href="https://discord.gg/f7r8Emws8G">use this link</a>. Anyone there will happily help you with installation or discuss manga with you.
 
 Windows Users who use the Two-Step Powershell Install can run in one click! Two-Step Install for Mac is available and has similar functionality. After using Two-Step or One-Step Install on Mac, run <em>sh ~/launch.sh</em> to start the program. On Windows, run <em>powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\launch.ps1</em> or use the "MQuicker - For Desktop" shortcut. <b>Choose Show All to see it work and Primer to customize for yourself on first use.</b>
 
-<img src="mcheck_ex.png" alt="Screenshot of MQuicker in IPython on Windows: a() lists every manga with its newest chapter and a links, and n() lists only manga with a new chapter and a link."/>
+<img src="mcheck_ex.png" alt="Screenshot of MQuicker in IPython on Windows: a() lists every manga with its newest chapter and a link, and n() lists only manga with a new chapter and a link."/>
 
 <h2><b>For Demo Video, Ctrl+Click</b></h2>
 <a href="https://youtu.be/AyZsZzuTAPg/" target="_blank">YouTube Recording</a>
