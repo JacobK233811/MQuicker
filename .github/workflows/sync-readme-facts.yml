@@ -1,0 +1,23 @@
+name: sync-readme-facts
+on:
+  push:
+    paths:
+      - .github/workflows/sync-readme-facts.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Patch index.html
+        run: python3 .github/sync_readme_facts.py
+      - name: Commit patched page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Sync the page's README facts with main: site list, asura domain, Windows PowerShell activation"
+          git push origin HEAD:gh-pages
