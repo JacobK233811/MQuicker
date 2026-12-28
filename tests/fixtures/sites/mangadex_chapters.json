@@ -1,0 +1,33 @@
+{
+  "result": "ok",
+  "response": "collection",
+  "limit": 100,
+  "offset": 0,
+  "total": 2,
+  "data": [
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "type": "chapter",
+      "attributes": {"chapter": "31", "pages": 20},
+      "relationships": [
+        {
+          "id": "44444444-4444-4444-4444-444444444444",
+          "type": "scanlation_group",
+          "attributes": {"name": "Scans Group"}
+        }
+      ]
+    },
+    {
+      "id": "55555555-5555-5555-5555-555555555555",
+      "type": "chapter",
+      "attributes": {"chapter": "30", "pages": 18},
+      "relationships": [
+        {
+          "id": "44444444-4444-4444-4444-444444444444",
+          "type": "scanlation_group",
+          "attributes": {"name": "Scans Group"}
+        }
+      ]
+    }
+  ]
+}

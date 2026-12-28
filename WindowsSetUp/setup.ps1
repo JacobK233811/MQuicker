@@ -1,47 +1,35 @@
-cd c:\
-$url = 'https://github.com/JacobK233811/MQuicker/archive/refs/heads/MQuicker-minimal.zip'
-New-Item -ItemType Directory Zips
-$Dest = 'C:\Zips\MQ.zip'
-$web = New-Object -TypeName System.Net.WebClient
-$web.DownloadFile($url, $Dest)
-
-# New-Item -ItemType Directory Extracts
-$ExtractDir = 'C:\'
-
-$ExtShell = New-Object -ComObject Shell.Application
-$file = $ExtShell.Namespace($Dest).Items()
-$ExtShell.Namespace($ExtractDir).CopyHere($file)
-# cd MQuicker
-Rename-Item -Path .\MangaNewChapter-MQuicker-minimal .\MQuicker
-rm -r Zips
-cd MQuicker
-
-# Credits to deto's Miniconda-Install GitHub repository
+# MQuicker one-step installer for Windows. No Miniconda needed.
 $ErrorActionPreference = "Stop"
+$InstallDir = "C:\MQuicker"
+$ArchiveUrl = "https://github.com/JacobK233811/MQuicker/archive/refs/heads/main.zip"
 
-# Name of application to install
-$AppName="Python, Pip, & Conda"
+$py = Get-Command py -ErrorAction SilentlyContinue
+$python = Get-Command python -ErrorAction SilentlyContinue
+if (-not $py -and -not $python) {
+    Write-Host "Python 3 is required. Install it from https://www.python.org/downloads/ and run this script again."
+    exit 1
+}
 
-# Set your project's install directory name here
-$InstallDir="PythonFiles"
+if (-not (Test-Path $InstallDir)) {
+    Write-Host "Downloading MQuicker to $InstallDir ..."
+    $zip = Join-Path $env:TEMP "MQuicker.zip"
+    $extract = Join-Path $env:TEMP "MQuicker-extract"
+    if (Test-Path $extract) { Remove-Item -Recurse -Force $extract }
+    Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zip
+    Expand-Archive -Path $zip -DestinationPath $extract -Force
+    Move-Item (Join-Path $extract "MQuicker-main") $InstallDir
+}
 
-# Dependencies installed with pip instead
-# Comment out the next line if no PyPi dependencies
-$PyPiPackage="-r requirements.txt"
+Set-Location $InstallDir
+Write-Host "Creating the Python environment..."
+if ($py) { & py -3 -m venv .venv } else { & python -m venv .venv }
+& ".\.venv\Scripts\python.exe" -m pip install --upgrade pip
+& ".\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+try {
+    & ".\.venv\Scripts\python.exe" -m pip install -r requirements-optional.txt
+} catch {
+    Write-Warning "Optional packages failed to install. Dynamic sources will be unavailable."
+}
 
-Write-Host -Foreground Green ("`nInstalling $AppName to "+(get-location).path+"\$InstallDir")
-
-rm "PythonFiles\.gitkeep"
-# Download Latest Miniconda Installer
-Write-Host -Foreground Green "`nDownloading Miniconda Installer...`n"
-
-(New-Object System.Net.WebClient).DownloadFile("https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe", "$pwd\Miniconda_Install.exe")
-
-# Install Python environment through Miniconda
-Write-Host "Installing Miniconda...`n"
-Start-Process Miniconda_Install.exe "/S /AddToPath=1 /D=$pwd\$InstallDir" -Wait
-
-# Cleanup
-Remove-Item "Miniconda_Install.exe"
-
-Write-Host -Foreground Green ("Close this shell, open a new one, and run the contents of setup2.ps1")
+Write-Host "MQuicker is ready. Start it with: powershell -ExecutionPolicy Bypass -File C:\MQuicker\WindowsSetUp\launch.ps1"
+& ".\.venv\Scripts\python.exe" checker.py

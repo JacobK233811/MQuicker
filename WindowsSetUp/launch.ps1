@@ -1,5 +1,3 @@
-Set-ExecutionPolicy Unrestricted -Scope CurrentUser -Force
-cd c:\MQuicker\WindowsSetUp
-.\mq\Scripts\activate
-cd ..
-python checker.py
+# Start MQuicker on Windows.
+Set-Location "C:\MQuicker"
+& ".\.venv\Scripts\python.exe" checker.py @args

@@ -1,13 +1,24 @@
-cd $HOME/MQuicker
+#!/bin/bash
+# Update MQuicker code. Your saved reading list stays in place.
+set -e
 
-url='https://raw.githubusercontent.com/JacobK233811/MQuicker/main/checker.py'
-rm -f checker.py
-Dest=$HOME/MQuicker/checker.py
-curl -fsSL $url -o $Dest || exit 1
-echo "Downloaded checker.py from main"
+INSTALL_DIR="${MQUICKER_DIR:-$HOME/MQuicker}"
+ARCHIVE_URL="https://github.com/JacobK233811/MQuicker/archive/refs/heads/main.zip"
+cd "$INSTALL_DIR"
 
-url='https://raw.githubusercontent.com/JacobK233811/MQuicker/main/source_finder.py'
-rm -f source_finder.py
-Dest=$HOME/MQuicker/source_finder.py
-curl -fsSL $url -o $Dest || exit 1
-echo "Downloaded source_finder.py from main"
+if [ -d .git ]; then
+    echo "Updating with git..."
+    git pull --ff-only
+    exit 0
+fi
+
+echo "Downloading the latest code..."
+TMP="$(mktemp -d)"
+curl -L -o "$TMP/MQuicker.zip" "$ARCHIVE_URL"
+unzip -q "$TMP/MQuicker.zip" -d "$TMP"
+for item in checker.py mquicker requirements.txt requirements-optional.txt; do
+    rm -rf "${INSTALL_DIR:?}/$item"
+    cp -R "$TMP/MQuicker-main/$item" "$INSTALL_DIR/$item"
+done
+rm -rf "$TMP"
+echo "Updated. Run bash ~/launch.sh to start MQuicker."
