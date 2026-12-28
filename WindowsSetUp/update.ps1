@@ -1,6 +1,6 @@
 # Update MQuicker code. Your saved reading list stays in place.
 $ErrorActionPreference = "Stop"
-$InstallDir = "C:\\MQuicker"
+$InstallDir = "C:\MQuicker"
 $ExpectedBranch = "main"
 $ArchiveUrl = "https://github.com/JacobK233811/MQuicker/archive/refs/heads/main.zip"
 Set-Location $InstallDir
