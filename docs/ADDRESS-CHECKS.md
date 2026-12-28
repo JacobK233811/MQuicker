@@ -54,3 +54,53 @@ protection. The same pages load in a real browser.
 - **Zero:** no address works today. Pick none now. Do not pick `zeroscans.com`.
 - **asura:** keep `asurascans.com` for main and `asurascanz.com` for the revamp
   plug-in. If you want one address only, pick `asurascans.com`.
+
+## Plain HTTP compare: asurascans.com and asurascanz.com
+
+Checked on 2026-12-28 from the cloud VM with `curl -s -L -m 30` and a Chrome user
+agent. No browser render. Both addresses were asked for the same series: Solo
+Leveling.
+
+| Address | Page | Status | Result | Final URL | Time |
+| --- | --- | --- | --- | --- | --- |
+| asurascans.com | Home `/` | 200 | Real content: "Asura Scans - Read Manga, Manhwa & Manhua Online", 1,078,452 bytes. | `https://asurascans.com/` | 0.07 s |
+| asurascans.com | Series `/comics/solo-leveling-6e0e08db` | 403 | Cloudflare block page: "Just a moment...", 5,268 bytes. No series page. | same | 0.05 s |
+| asurascans.com | Chapter `/comics/solo-leveling-6e0e08db/chapter/1` | 403 | Cloudflare block page: "Just a moment...", 5,315 bytes. No chapter page. | same | 0.04 s |
+| asurascanz.com | Home `/` | 200 | Real content: "Asura Scans – Read Comics Online Free", 115,828 bytes. | `https://asurascanz.com/` | 0.78 s |
+| asurascanz.com | Series `/manga/solo-leveling/` | 200 | Real content: "Solo Leveling – Asura Scans", 76,860 bytes. 201 chapter links, 0 to 200, no gaps. | same | 0.53 s |
+| asurascanz.com | Chapter `/solo-leveling-chapter-1/` | 200 | Real content: "Solo Leveling Chapter 1 - Asura Scans", 47,786 bytes. 22 chapter images. | same | 0.22 s |
+
+Other plain request: asurascans.com `/manga/4569947261-solo-leveling/` gave 403
+after one redirect to `https://asurascans.com/comics/solo-leveling`.
+
+### Redirects
+
+- No redirect points from one address to the other. Each page has a canonical
+  link to its own domain.
+- asurascans.com: `http://` goes to `https://`; `www.` goes to the bare domain.
+- asurascanz.com: `http://` goes to `https://`; `www.` goes to the bare domain;
+  `/manga/solo-leveling` goes to `/manga/solo-leveling/`.
+
+### Content difference
+
+- **Same series:** yes. Both have Solo Leveling.
+- **Same chapter numbering:** yes. Both list chapters 0 to 200 (201 chapters, no
+  gaps). On asurascans.com this was read in a real browser (the plain request is
+  403): the series URL was `https://asurascans.com/comics/solo-leveling-c987e2a8`.
+  Check with plain HTTP: blocked.
+- **Same images:** yes. Chapter 1 has 22 images on both (`001.webp` to
+  `022.webp`). asurascans.com serves them from
+  `cdn.asurascans.com/asura-images/chapters/solo-leveling/1/`. asurascanz.com
+  serves the same files through `asurascans.imagemanga.online`; the proxy link
+  holds the same `cdn.asurascans.com` URL in encoded form. On asurascans.com the
+  image list comes from the same real browser check; plain HTTP gave 403. Check
+  with plain HTTP: blocked.
+- **Biggest plain HTTP difference:** asurascans.com gives 403 on the series page
+  and the chapter page. asurascanz.com gives 200 with the full page on all three
+  pages. The home pages both give 200, but the HTML differs: asurascans.com home
+  is 1,078,452 bytes with 97 `img`; asurascanz.com home is 115,828 bytes with 146
+  `img`.
+
+**Verdict:** `asurascanz.com` is the better default today. Plain HTTP gets 200 with
+real content on the home, series and chapter pages; `asurascans.com` blocks plain
+HTTP on the series and chapter pages with 403.
