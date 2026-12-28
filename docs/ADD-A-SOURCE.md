@@ -158,9 +158,12 @@ How it fits:
    is the `<ul>` list at `README.md` lines 50 to 62, with the status line at
    line 64. `docs/MAINTAINING.md` section 3 says to update the README list
    and the `gh-pages` sites table on the same day. CHECK the `gh-pages` table
-   and edit it only when Jacob asks; this guide does not change it. No test
-   or code check ties the README table to the registry; the README list is a
-   hand edit (CHECK).
+   and edit it only when Jacob asks; this guide does not change it. On `main`
+   today, the README Source list must match the keys of `source_methods` in
+   `checker.py`. Run `python -m unittest tests.test_readme_sources -v` after
+   you edit either list; section 6 gives the rule. After PR #48, no test ties
+   the README table to the `mquicker/sites/` registry; the README table is a
+   hand edit there (CHECK).
 
 ## 3. Saved HTML test rule
 
@@ -295,12 +298,53 @@ Tick all six lines before the plug-in goes near `main`:
 - [ ] `README.md` "Supported sources" has the new row in menu order (with `(JavaScript)` if `dynamic = True`) and the status line; `docs/SOURCE-HEALTH.md` has the new row and counts; `docs/ADDRESS-CHECKS.md` has the address check if one was done; Jacob approved the domain choice (CHECK).
 - [ ] Full `pytest` passes and `git status` lists only this source's files; no domain or site table change is mixed in without Jacob's yes (CHECK before merge).
 
+## 6. The README source test on main
+
+`tests/test_readme_sources.py` on `main` closes the gap between the README
+Source list and the source list in the code. It reads two things:
+
+- `README.md`: the `<ul>` list under the `### Source` heading (lines 49 to
+  62). Each line has the form `<domains> -> <code>`. The test takes the code
+  after `->`.
+- `checker.py`: the keys of the `source_methods` dictionary (lines 48 to 54).
+  The test reads the file with `ast` and does not import `checker.py`.
+
+It fails when a code is in one list and not the other. The failure message is
+one line and names the code and the side:
+
+- `README.md Source list is missing: <Code>`
+- `checker.py source_methods is missing: <Code>`
+
+If both sides lack a code, the message puts both parts on the same line,
+separated by `; `. The test checks code names only. It does not check domains,
+order, or links.
+
+Run only this test from the repo folder:
+
+```bash
+python -m unittest tests.test_readme_sources -v
+```
+
+Run the whole suite with `python -m unittest discover -s tests -v`. The suite
+needs the packages in `requirements.txt` (at least `beautifulsoup4` for
+`tests/test_chapter_shapes.py`; CHECK your local setup).
+
+The step this adds to this guide: in step 6, when you bump the README Source
+list on `main`, add the same code to `source_methods` in `checker.py` (or the
+other way around), then run this test. A code in `saved/list.txt` or the menu
+with no README line now fails the suite.
+
+This test follows `main`'s current `source_methods` structure. PR #48 replaces
+`source_methods` with the `mquicker/sites/` registry. After PR #48 is merged,
+the test will find no `source_methods` dictionary and fail. Update it to read
+the registry codes (`mquicker.sites.codes()`) in the same change (CHECK).
+
 ## CHECK items in this guide
 
 - The plug-in pattern is on PR #48 only. `source_finder.py` does not use it. Confirm the target branch.
 - Step 2: no finder map exists in the code. The registry auto-discovers the file. Confirm if "finder map" meant another table.
 - Step 3: no checker branch exists in the plug-in pattern. The old `main` flow has checker branches. Confirm if the next site needs one.
 - Step 5: the health doc has no written add rule. Lines 3 and 71 refer to the old `main` flow and need new wording.
-- Step 6: no test or code check ties the README table to the registry. The `gh-pages` site table edit is not checked here.
+- Step 6: on `main`, `tests/test_readme_sources.py` ties the README Source list to `checker.py` `source_methods`. After PR #48, no test ties the README table to the `mquicker/sites/` registry; update the test then. The `gh-pages` site table edit is not checked here.
 - Section 3: the old flow has no written fixture naming rule. Confirm the exact `pytest -k` ids and the `unittest` path in your setup.
 - Section 4: the asura one-address pick is open. This guide does not change any domain.
