@@ -66,10 +66,10 @@ no line appears for that source.
 > down, not your install. On 2026-12-27, Mangelo, ReadMng, Kakalot,
 > ManhuaScan, and Zero did not work. JavaScript sources WP, MR, asura,
 > asurascans, Zero, and InManga need optional packages: from `C:\MQuicker`, run
-> `.\\.venv\\Scripts\\python.exe -m pip install -r requirements-optional.txt`.
+> `.\.venv\Scripts\python.exe -m pip install -r requirements-optional.txt`.
 > If Chrome loads the page and MQuicker fails, send the exact
 > `! Name: check failed (...)` line. Do not edit code; run
-> `.\\.venv\\Scripts\\python.exe checker.py reanchor` to move that manga.
+> `.\.venv\Scripts\python.exe checker.py reanchor` to move that manga.
 > Check: send the failing line and what Chrome shows.
 
 ## 5. The asura site changed and my list stopped working
@@ -83,7 +83,7 @@ and source code)?
 > `asura` for `asurascanz.com` and `asurascans` for `asurascans.com`. Jacob
 > has not chosen one address yet. Send your Asura line from `saved\list.txt`
 > (URL and code) and the exact output. To read now, run
-> `.\\.venv\\Scripts\\python.exe checker.py reanchor` from `C:\MQuicker` to
+> `.\.venv\Scripts\python.exe checker.py reanchor` from `C:\MQuicker` to
 > move that manga to another working source; progress stays. Check: live
 > Asura checks on Windows are not done; send the URL, code, and what Chrome
 > shows.
