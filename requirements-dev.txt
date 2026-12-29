@@ -1,0 +1,2 @@
+# The tests need only this package; no Qt or app packages are required.
+beautifulsoup4
