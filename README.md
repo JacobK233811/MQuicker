@@ -16,6 +16,10 @@ Windows test guide for the three new finders (asura, MangaDex, InManga): [docs/W
 
 Common errors and what to do: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
+## Tests
+
+Every push and every pull request runs the tests in `tests/` on Linux and Windows through GitHub Actions (`.github/workflows/tests.yml`). The tests check the finders for asura, MangaDex, and InManga on saved HTML pages, that the README Source list matches `checker.py`, and that the update scripts download the local modules. The tests do not use the network or Qt. A red run means something broke on that platform. Open the run log, find the failing test, and run `python -m unittest discover -s tests -v` on that platform.
+
 <p>Stop clicking through endless links to see if there is a new chapter available. This Python script lets you <a href="README.md#function-directory">list all your favorite mangas</a> and then checks each one's latest chapter against your most recently read chapter. Currently <a href="README.md#codes">supports web comics from</a> 11 source codes listed under Source: Mangelo, ReadMng, Kakalot, WP, MR, lh, asura, Zero, ManhuaScan, MangaDex, and InManga. On 2026-12-27, 5 of the 11 work (WP, MR, asura, MangaDex and InManga); Mangelo, ReadMng, Kakalot, ManhuaScan and Zero do not work today. See <a href="docs/SOURCE-HEALTH.md">docs/SOURCE-HEALTH.md</a>.</p>
 
 When <a href="https://jacobk233811.github.io/MQuicker">setting up for yourself</a>, follow the linked steps for your OS. All Windows Users should go through Two-Step Install, regardless of having Python. Mac Users should go through the Two-Step Install if they do not have Python and One-Step Install if they do. To join our Discord community, <a href="https://discord.gg/f7r8Emws8G">use this link</a>. Anyone there will happily help you with installation or discuss manga with you.
