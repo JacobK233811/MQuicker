@@ -128,6 +128,7 @@ run on Windows after PR #48:
 Do not include `access/credentials.json` (a secret, rebuilt from the lock and
 key), `.venv`, `saved/MMDDYY.txt`, or `__pycache__`. The archive of the tag
 holds only tracked files, so those files stay out unless they were committed.
+Run this check on the built zip: `python scripts/check-release-files.py --zip MQuicker-v3.1.0-Windows.zip`.
 
 ## 7. Test the zip on a clean Windows folder
 
