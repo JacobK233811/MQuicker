@@ -1,20 +1,25 @@
-"""Site plug-in for asurascanz.com."""
+"""Site plug-in for asurascans.com."""
 
-from urllib.parse import urljoin
+import re
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
 from ..utils import format_chapter, num_puller, parse_chapter
 from .base import Chapter, ScrapeError, SitePlugin
 
+CHAPTER_PATH = re.compile(
+    r"/comics/(?P<slug>[^/]+)/chapter/(?P<number>\d+(?:\.\d+)?)(?:[#?].*)?$"
+)
+
 
 class AsuraPlugin(SitePlugin):
     code = "asura"
-    site = "asurascanz.com"
+    site = "asurascans.com"
     order = 7
     credit = "Asura Scans"
     dynamic = True
-    search_url = "https://asurascanz.com/?s={query}"
+    search_url = "https://asurascans.com/?s={query}"
     search_selector = "div.bsx a"
     chapter_selector = "div.inepcx"
     number_selector = "span.epcur.epcurlast"
@@ -22,9 +27,54 @@ class AsuraPlugin(SitePlugin):
     page_selector = "div#readerarea img"
 
     def list_chapters(self, url, get=None):
-        """Read the chapter number from span.epcur.epcurlast and the link from div.inepcx a."""
+        """Read /comics/<slug>/chapter/<n> links, or the old div.inepcx rule."""
         html, page_url = self.get_html(url, get=get)
         soup = BeautifulSoup(html, "html.parser")
+        chapters = self._new_chapters(soup, page_url)
+        if not chapters:
+            chapters = self._old_chapters(soup, page_url)
+        if not chapters:
+            raise ScrapeError("could not find a chapter list on the page")
+        chapters.sort(key=lambda chapter: parse_chapter(chapter.number), reverse=True)
+        chapters[0] = self.adjust_latest(chapters[0], get=get)
+        return chapters
+
+    def _slug(self, page_url):
+        """Return the series slug when the page URL is /comics/<slug>."""
+        parts = [part for part in urlparse(page_url).path.split("/") if part]
+        if len(parts) >= 2 and parts[0] == "comics":
+            return parts[1]
+        return None
+
+    def _new_chapters(self, soup, page_url):
+        """asurascans.com layout: chapter links are /comics/<slug>/chapter/<n>."""
+        slug = self._slug(page_url)
+        chapters = []
+        seen = set()
+        for anchor in soup.find_all("a", href=True):
+            href = anchor["href"]
+            match = CHAPTER_PATH.search(href)
+            if match is None:
+                continue
+            if slug is not None and match.group("slug") != slug:
+                continue
+            clean_href = href.split("#", 1)[0]
+            full_url = urljoin(page_url, clean_href)
+            if full_url in seen:
+                continue
+            number = float(match.group("number"))
+            seen.add(full_url)
+            chapters.append(
+                Chapter(
+                    number=format_chapter(number),
+                    url=full_url,
+                    group=self._group(anchor, anchor),
+                )
+            )
+        return chapters
+
+    def _old_chapters(self, soup, page_url):
+        """Old asurascanz.com shape: chapter number in span.epcur.epcurlast."""
         chapters = []
         seen = set()
         for node in soup.select(self.chapter_selector):
@@ -52,10 +102,6 @@ class AsuraPlugin(SitePlugin):
                     group=self._group(node, anchor),
                 )
             )
-        if not chapters:
-            raise ScrapeError("could not find a chapter list on the page")
-        chapters.sort(key=lambda chapter: parse_chapter(chapter.number), reverse=True)
-        chapters[0] = self.adjust_latest(chapters[0], get=get)
         return chapters
 
 

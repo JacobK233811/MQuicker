@@ -162,7 +162,7 @@ by code.
 | `MR` | mangaread.org, mangaeffect.com, ... (JavaScript) |
 | `Kakalot` | mangkakalot.com |
 | `lh` | lhtranslation.net |
-| `asura` | asurascanz.com (JavaScript) |
+| `asura` | asurascans.com (JavaScript) |
 | `Zero` | zeroscans.com (JavaScript) |
 | `ManhuaScan` | manhuascan.com |
 | `MangaDex` | mangadex.org (public API) |

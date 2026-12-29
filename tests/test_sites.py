@@ -144,6 +144,19 @@ def test_asura_reads_number_from_epcur_span_and_link_from_inepcx_anchor():
     assert chapters[0].group == "Asura Team"
 
 
+def test_asura_reads_chapters_from_comics_chapter_links():
+    plugin = sites.get("asura")
+    html = (FIXTURES / "asura_chapters_new.html").read_text(encoding="utf-8")
+    chapters = plugin.list_chapters(
+        "https://asurascans.com/comics/demo-story", get=page_get(html)
+    )
+    # New asurascans.com layout: no div.inepcx and no div.eph-num.
+    assert [chapter.number for chapter in chapters] == ["200", "199"]
+    assert chapters[0].url == "https://asurascans.com/comics/demo-story/chapter/200"
+    assert chapters[1].url == "https://asurascans.com/comics/demo-story/chapter/199"
+    assert all(chapter.group == "Asura Scans" for chapter in chapters)
+
+
 def test_mangelo_academia_link_steps_back():
     plugin = sites.get("Mangelo")
     html = (
