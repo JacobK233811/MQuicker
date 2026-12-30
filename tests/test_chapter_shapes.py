@@ -1,15 +1,17 @@
-import sys
+"""Tests for the new-shape finders in source_finder.py.
+
+All tests read saved HTML files from tests/fixtures/. No test uses the
+network.
+"""
+
 import unittest
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-
 import source_finder
 
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def fixture(name):
@@ -24,6 +26,18 @@ class AsuraShapeTests(unittest.TestCase):
         self.assertEqual(
             found,
             (200, "https://asurascans.com/comics/solo-leveling-6e0e08db/chapter/200"))
+
+    def test_slug_token_does_not_hide_the_chapter_links(self):
+        html = fixture("asura_new.html")
+        for url in (
+            "https://asurascans.com/comics/solo-leveling",
+            "https://asurascans.com/comics/solo-leveling-c987e2a8",
+            "https://asurascans.com/manga/4569947261-solo-leveling/",
+        ):
+            found = source_finder.asura_chapter_links(html, url)
+            self.assertEqual(
+                found,
+                (200, "https://asurascans.com/comics/solo-leveling-6e0e08db/chapter/200"))
 
     def test_old_layout_is_not_a_new_link_page(self):
         html = fixture("asura_old.html")

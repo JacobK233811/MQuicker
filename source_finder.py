@@ -33,17 +33,42 @@ def _number(text):
     return float(raw) if "." in raw else int(raw)
 
 
+def _asura_base_slug(slug):
+    """Drop the changing hex token from an asura series slug, if it has one."""
+    return re.sub(r"-[0-9a-f]{6,12}$", "", slug) if slug else slug
+
+
 def asura_chapter_links(html, url):
-    """asura new layout: highest chapter from /comics/<slug>/chapter/<n> links."""
+    """asura new layout: highest chapter from /comics/<slug>/chapter/<n> links.
+
+    Match links on the slug without its changing hex token. When no link
+    matches the page slug, use the series with the most links on the page.
+    This skips chapter links to other series in sidebars.
+    """
     soup = BeautifulSoup(html, "html.parser")
     slug = None
     parts = [part for part in urlparse(url).path.split("/") if part]
     if len(parts) >= 2 and parts[0] == "comics":
         slug = parts[1]
-    best = None
+    base = _asura_base_slug(slug)
+    found = []
+    counts = {}
     for link in soup.find_all("a", href=ASURA_CHAPTER_HREF):
         match = ASURA_CHAPTER_HREF.search(link["href"])
-        if slug is not None and match.group("slug") != slug:
+        link_slug = match.group("slug")
+        found.append((match, link))
+        counts[link_slug] = counts.get(link_slug, 0) + 1
+    if not found:
+        return None
+    keep = {
+        link_slug for link_slug in counts
+        if base is not None and _asura_base_slug(link_slug) == base
+    }
+    if not keep:
+        keep = {max(counts, key=counts.get)}
+    best = None
+    for match, link in found:
+        if match.group("slug") not in keep:
             continue
         number = float(match.group("number"))
         if best is None or number > best[0]:
