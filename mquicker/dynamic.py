@@ -67,7 +67,14 @@ def load_html(url, timeout=30):
         # Off-the-record profile: no shared disk cache, so another running
         # copy of MQuicker cannot lock it and block this page load.
         _profile = QtWebEngineWidgets.QWebEngineProfile()
-    page = QtWebEngineWidgets.QWebEnginePage(_profile)
+
+    class QuietPage(QtWebEngineWidgets.QWebEnginePage):
+        """Hidden page that drops page script messages from the terminal."""
+
+        def javaScriptConsoleMessage(self, level, message, line, source_id):
+            pass
+
+    page = QuietPage(_profile)
     _page = page
     loop = QtCore.QEventLoop()
     state = {"html": None}

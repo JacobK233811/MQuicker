@@ -1,6 +1,7 @@
 """Terminal colours, banner, menu, and help text."""
 
 import os
+import shutil
 import sys
 
 from colorama import Fore, Style, init as colorama_init
@@ -43,6 +44,34 @@ def dim(text):
 
 def bold(text):
     return paint(text, Style.BRIGHT)
+
+
+def is_live():
+    """True when stdout is a terminal that can show a live status line."""
+    try:
+        return sys.stdout.isatty()
+    except (AttributeError, ValueError):
+        return False
+
+
+def progress(text):
+    """Show a status line that the next result replaces. No-op when piped."""
+    if not is_live():
+        return
+    width = shutil.get_terminal_size((80, 24)).columns
+    line = str(text)
+    if len(line) > width - 4:
+        line = line[: max(0, width - 7)].rstrip() + "..."
+    sys.stdout.write("\r  " + dim(line) + "\x1b[K")
+    sys.stdout.flush()
+
+
+def clear_progress():
+    """Erase the line from progress(). No-op when piped."""
+    if not is_live():
+        return
+    sys.stdout.write("\r\x1b[K")
+    sys.stdout.flush()
 
 
 def banner():

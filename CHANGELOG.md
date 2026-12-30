@@ -34,6 +34,10 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Changed
 
+- Show All, Show New, and Save Results show a progress line while a page
+  loads and print each result as soon as its check finishes, like the
+  old app. Page script warnings from the hidden Qt browser are hidden
+  again.
 - Replaced `mquicker/scraper.py` with the plug-in package. Plug-in pages
   are parsed with CSS selectors in each site file.
 - Live site fixes: WordPress search uses `div.post-title h3 a`. Asura now
@@ -56,7 +60,7 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Tests
 
-- 119 offline pytest tests, including the dragon animation frames,
+- 121 offline pytest tests, including the dragon animation frames,
   colouring, timing, and the hold-while-waiting behaviour.
   `tests/test_sites.py` checks all 11 site plug-ins with saved copies of
   pages in `tests/fixtures/sites/`.

@@ -14,7 +14,7 @@ mquicker/
   cloud.py            optional Google Sheets logging, never fatal
   prompts.py          input helpers: source menu, match picker, confirms
   personalize.py      setup, add, re-anchor, change_current, delete, rate
-  reporting.py        check_all, show_all, show_new, save_results, view_saved
+  reporting.py        check_one, check_all, show_all, show_new, save_results, view_saved
   ui.py               colors, banner, menu text, action map
   cli.py              argparse, single commands, interactive loop
   sites/
@@ -38,15 +38,17 @@ mquicker/
 1. `cli.main()` loads `saved/list.txt` and `saved/latest.txt` through
    `storage.load_mangas()`. Each entry becomes a `Manga` object with
    `name`, `link`, `source`, `site_title`, `chapter`, and `status`.
-2. `reporting.check_all()` checks each manga on its anchor site only:
+2. `reporting.check_one()` checks each manga on its anchor site only:
    - `sites.get(manga.source)` returns the site plug-in.
    - The plug-in's `list_chapters(manga.link)` makes one page lookup and
      returns chapters, newest first, each with a number, chapter link,
      and scanlation group name.
    - The first chapter is the latest. A result is
      `Result(manga, latest, link, error, group)`.
-3. `reporting` prints results or writes `saved/MMDDYY.txt`. The group
-   name and chapter link are shown for source credit.
+3. `reporting` shows a progress line while each page loads and prints
+   each result as soon as its check finishes, or writes
+   `saved/MMDDYY.txt`. The group name and chapter link are shown for
+   source credit. `check_all()` returns the full result list.
 4. `dynamic.update_latest()` advances `utd` manga to their latest chapter
    and saves `saved/latest.txt`. `yts` and `wip` entries keep what the user
    entered.

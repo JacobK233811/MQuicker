@@ -16,24 +16,41 @@ def chapter_ahead(latest, previous):
     return parse_chapter(latest) > parse_chapter(previous)
 
 
-def check_all(mangas):
-    """Check every manga on its anchor site. One lookup per title.
+def check_one(manga):
+    """Check one manga on its anchor site. One lookup per title.
 
-    Returns one Result per manga. A failed check has error set and keeps
-    the manga's own series link.
+    A failed check has error set and keeps the manga's own series link.
     """
-    results = []
-    for manga in mangas:
+    try:
+        plugin = sites.get(manga.source)
+        chapters = plugin.list_chapters(manga.link)
+        if not chapters:
+            raise ScrapeError("could not find a chapter list on the page")
+        latest = chapters[0]
+        return Result(manga, latest.number, latest.url, None, latest.group)
+    except ScrapeError as exc:
+        return Result(manga, None, manga.link, str(exc))
+
+
+def _check_stream(mangas):
+    """Yield one Result per manga as each check finishes.
+
+    While a page loads, a live progress line sits on the terminal. The
+    caller prints the result, then the next check replaces the line.
+    """
+    total = len(mangas)
+    for number, manga in enumerate(mangas, 1):
+        ui.progress(f"Checking {number}/{total}: {manga.name}...")
         try:
-            plugin = sites.get(manga.source)
-            chapters = plugin.list_chapters(manga.link)
-            if not chapters:
-                raise ScrapeError("could not find a chapter list on the page")
-            latest = chapters[0]
-            results.append(Result(manga, latest.number, latest.url, None, latest.group))
-        except ScrapeError as exc:
-            results.append(Result(manga, None, manga.link, str(exc)))
-    return results
+            result = check_one(manga)
+        finally:
+            ui.clear_progress()
+        yield result
+
+
+def check_all(mangas):
+    """Check every manga on its anchor site. Returns one Result per manga."""
+    return list(_check_stream(mangas))
 
 
 def _latest_values(results):
@@ -44,35 +61,60 @@ def _chapter_tag(result):
     return f" [{result.group}]" if result.group else ""
 
 
-def _report(results, open_browser=True, opener=None, only_new=False):
-    opener = opener or webbrowser.open_new_tab
-    new_count = 0
-    ok_count = 0
-    failed = []
-    for result in results:
+class _Tally:
+    """Print each result as it arrives and count the outcomes."""
+
+    def __init__(self, open_browser=True, opener=None, only_new=False):
+        self.open_browser = open_browser
+        self.opener = opener or webbrowser.open_new_tab
+        self.only_new = only_new
+        self.new = 0
+        self.ok = 0
+        self.failed = []
+
+    def show(self, result):
         manga = result.manga
         previous = format_chapter(manga.chapter)
         if result.error:
-            failed.append(result)
-            print(ui.warn(f"  !  {manga.name}: check failed ({result.error})"))
-            continue
+            self.failed.append(result)
+            print(ui.warn(f"  !  {manga.name}: check failed ({result.error})"), flush=True)
+            return
         latest = result.latest
         if chapter_ahead(latest, manga.chapter):
-            new_count += 1
+            self.new += 1
             link = result.link or manga.link
             print(
                 ui.warn(f"  NEW  {manga.name}: {previous} -> {latest}{_chapter_tag(result)}")
                 + "  "
-                + ui.info(link)
+                + ui.info(link),
+                flush=True,
             )
-            if manga.status == config.UTD and open_browser:
-                opener(link)
+            if manga.status == config.UTD and self.open_browser:
+                self.opener(link)
         else:
-            ok_count += 1
-            if not only_new:
-                print(ui.success(f"  OK   {manga.name}: {previous} -> {latest}{_chapter_tag(result)}"))
-    print(ui.dim(f"{new_count} new, {ok_count} up to date, {len(failed)} failed."))
-    return new_count, failed
+            self.ok += 1
+            if not self.only_new:
+                print(
+                    ui.success(f"  OK   {manga.name}: {previous} -> {latest}{_chapter_tag(result)}"),
+                    flush=True,
+                )
+
+    def summary(self):
+        print(ui.dim(f"{self.new} new, {self.ok} up to date, {len(self.failed)} failed."), flush=True)
+
+
+def _report(mangas, open_browser=True, opener=None, only_new=False):
+    """Check every manga and print each result as it arrives.
+
+    Returns the results in list order and the failed ones.
+    """
+    tally = _Tally(open_browser=open_browser, opener=opener, only_new=only_new)
+    results = []
+    for result in _check_stream(mangas):
+        results.append(result)
+        tally.show(result)
+    tally.summary()
+    return results, tally.failed
 
 
 def _offer_reanchor(mangas, failed):
@@ -89,9 +131,8 @@ def show_all(mangas, open_browser=True, opener=None):
         print(ui.info("Your list is empty. Add manga first (menu option 6)."))
         return []
     storage.start_reading_session()
-    print(ui.info(f"Checking {len(mangas)} manga..."))
-    results = check_all(mangas)
-    _new, failed = _report(results, open_browser=open_browser, opener=opener, only_new=False)
+    print(ui.info(f"Checking {len(mangas)} manga..."), flush=True)
+    results, failed = _report(mangas, open_browser=open_browser, opener=opener, only_new=False)
     dynamic.update_latest(mangas, _latest_values(results))
     _offer_reanchor(mangas, failed)
     cloud.log_action("all")
@@ -104,9 +145,8 @@ def show_new(mangas, open_browser=True, opener=None):
         print(ui.info("Your list is empty. Add manga first (menu option 6)."))
         return []
     storage.start_reading_session()
-    print(ui.info(f"Checking {len(mangas)} manga..."))
-    results = check_all(mangas)
-    _new, failed = _report(results, open_browser=open_browser, opener=opener, only_new=True)
+    print(ui.info(f"Checking {len(mangas)} manga..."), flush=True)
+    results, failed = _report(mangas, open_browser=open_browser, opener=opener, only_new=True)
     dynamic.update_latest(mangas, _latest_values(results))
     _offer_reanchor(mangas, failed)
     cloud.log_action("new")
@@ -118,14 +158,13 @@ def save_results(mangas):
     if not mangas:
         print(ui.info("Your list is empty. Add manga first (menu option 6)."))
         return None
-    print(ui.info(f"Checking {len(mangas)} manga..."))
-    results = check_all(mangas)
-    storage.ensure_dirs()
-    path = config.SAVED_DIR / f"{datetime.now().strftime('%m%d%y')}.txt"
+    print(ui.info(f"Checking {len(mangas)} manga..."), flush=True)
     lines = []
+    results = []
     new_count = 0
     failed = []
-    for result in results:
+    for result in _check_stream(mangas):
+        results.append(result)
         manga = result.manga
         previous = format_chapter(manga.chapter)
         if result.error:
@@ -141,10 +180,12 @@ def save_results(mangas):
             )
         else:
             lines.append(f"{manga.name}: {previous} -> {latest}{_chapter_tag(result)}\n\n")
+    storage.ensure_dirs()
+    path = config.SAVED_DIR / f"{datetime.now().strftime('%m%d%y')}.txt"
     path.write_text("".join(lines), encoding="utf-8")
     dynamic.update_latest(mangas, _latest_values(results))
     _offer_reanchor(mangas, failed)
-    print(ui.success(f"Saved {new_count} new chapter(s) to {path}"))
+    print(ui.success(f"Saved {new_count} new chapter(s) to {path}"), flush=True)
     cloud.log_action("save")
     return path
 
