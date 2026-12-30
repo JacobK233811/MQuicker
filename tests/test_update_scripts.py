@@ -1,4 +1,4 @@
-"""Check that the update scripts download each local module that checker.py imports.
+"""Check that the update scripts replace the code files that checker.py needs.
 
 Run from the repo root: python -m unittest discover -s tests -v
 """
@@ -13,12 +13,12 @@ UPDATE_SCRIPTS = (
     ROOT / "WindowsSetUp" / "update.ps1",
     ROOT / "MacSetUp" / "update.sh",
 )
-RAW_FILE = re.compile(
-    r"https://raw\.githubusercontent\.com/JacobK233811/MQuicker/main/([\w.-]+)")
+PS1_ITEMS = re.compile(r'foreach \(\$item in ([^)]+)\)')
+SH_ITEMS = re.compile(r'for item in ([^;]+); do')
 
 
-def local_imports(py_path):
-    """Return the file names of local modules that a Python file imports."""
+def top_level_imports(py_path):
+    """Return the top-level module names that a Python file imports."""
     tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
     names = set()
     for node in ast.walk(tree):
@@ -27,42 +27,56 @@ def local_imports(py_path):
                 names.add(alias.name.split(".")[0])
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             names.add(node.module.split(".")[0])
-    return {name + ".py" for name in names if (ROOT / (name + ".py")).is_file()}
+    return names
 
 
-def downloaded_files(script):
-    """Return the file names that an update script downloads from main."""
-    return set(RAW_FILE.findall(script.read_text(encoding="utf-8")))
+def needed_code_items():
+    """Return the files and packages that checker.py needs beside itself."""
+    needed = {"checker.py"}
+    for name in top_level_imports(ROOT / "checker.py"):
+        if (ROOT / (name + ".py")).is_file():
+            needed.add(name + ".py")
+        elif (ROOT / name).is_dir():
+            needed.add(name)
+    return needed
+
+
+def script_items(script):
+    text = script.read_text(encoding="utf-8")
+    if script.suffix == ".ps1":
+        match = PS1_ITEMS.search(text)
+        return set(re.findall(r'"([^"]+)"', match.group(1))) if match else set()
+    match = SH_ITEMS.search(text)
+    return set(match.group(1).split()) if match else set()
 
 
 class UpdateScriptTests(unittest.TestCase):
-    def test_checker_imports_a_local_module(self):
+    def test_checker_uses_the_mquicker_package(self):
         # The other checks only prove something while this is true.
-        self.assertIn("source_finder.py", local_imports(ROOT / "checker.py"))
+        self.assertIn("mquicker", top_level_imports(ROOT / "checker.py"))
 
-    def test_each_update_script_downloads_every_local_import(self):
-        needed = local_imports(ROOT / "checker.py")
+    def test_each_update_script_replaces_every_needed_code_item(self):
+        needed = needed_code_items()
         for script in UPDATE_SCRIPTS:
             with self.subTest(script=script.relative_to(ROOT)):
-                downloaded = downloaded_files(script)
-                missing = needed - downloaded
+                items = script_items(script)
+                missing = needed - items
                 self.assertFalse(
                     missing,
-                    "checker.py imports %s, but %s does not download it"
+                    "checker.py needs %s, but %s does not replace it"
                     % (sorted(missing), script.relative_to(ROOT)))
 
-    def test_update_scripts_download_the_same_files(self):
-        lists = [downloaded_files(script) for script in UPDATE_SCRIPTS]
+    def test_update_scripts_replace_the_same_items(self):
+        lists = [script_items(script) for script in UPDATE_SCRIPTS]
         self.assertEqual(lists[0], lists[1])
-        self.assertEqual(lists[0], {"checker.py", "source_finder.py"})
+        self.assertTrue({"checker.py", "mquicker"} <= lists[0])
 
-    def test_update_scripts_keep_the_install_folder(self):
-        ps1 = UPDATE_SCRIPTS[0].read_text(encoding="utf-8")
-        sh = UPDATE_SCRIPTS[1].read_text(encoding="utf-8")
-        self.assertIn(r"C:\MQuicker\checker.py", ps1)
-        self.assertIn(r"C:\MQuicker\source_finder.py", ps1)
-        self.assertIn("$HOME/MQuicker/checker.py", sh)
-        self.assertIn("$HOME/MQuicker/source_finder.py", sh)
+    def test_update_scripts_do_not_touch_saved_data(self):
+        for script in UPDATE_SCRIPTS:
+            text = script.read_text(encoding="utf-8")
+            with self.subTest(script=script.relative_to(ROOT)):
+                self.assertNotIn("saved/", text)
+                self.assertNotIn("saved\\", text)
 
 
 if __name__ == "__main__":

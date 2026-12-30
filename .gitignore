@@ -11,3 +11,7 @@ __pycache__
 walkthrough
 user.txt
 access/credentials.json
+.venv/
+venv/
+.pytest_cache/
+*.pyc

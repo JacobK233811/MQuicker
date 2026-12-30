@@ -23,12 +23,12 @@ jobs:
           python-version: "3.x"
 
       - name: Install test packages
-        # requirements-dev.txt holds only what the tests need (beautifulsoup4).
+        # requirements-dev.txt installs the app packages and pytest.
         # No test imports Qt, so no Qt install and no display are needed.
         run: python -m pip install -r requirements-dev.txt
 
       - name: Run the tests
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest -q
 
   windows:
     name: Tests on Windows
@@ -49,5 +49,5 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
 
       - name: Run the tests
-        # unittest works the same on Windows; the path in tests/ stays the same.
-        run: python -m unittest discover -s tests -v
+        # pytest works the same on Windows; the path in tests/ stays the same.
+        run: python -m pytest -q
