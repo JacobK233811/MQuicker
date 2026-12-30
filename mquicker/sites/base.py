@@ -48,12 +48,14 @@ class Chapter:
     group: str = ""
 
 
-def fetch_html(url, get=None, timeout=TIMEOUT):
+def fetch_html(url, get=None, timeout=TIMEOUT, headers=None):
     """Return (html_text, final_url). ``get`` lets tests inject a fake."""
-    headers = {"User-Agent": USER_AGENT}
+    request_headers = {"User-Agent": USER_AGENT}
+    if headers:
+        request_headers.update(headers)
     if get is not None:
         try:
-            response = get(url, headers=headers, timeout=timeout)
+            response = get(url, headers=request_headers, timeout=timeout)
         except TypeError:
             # Custom get functions in tests may not accept keyword arguments.
             response = get(url)
@@ -61,7 +63,7 @@ def fetch_html(url, get=None, timeout=TIMEOUT):
             raise ScrapeError(f"could not reach the site ({exc.__class__.__name__})") from exc
     else:
         try:
-            response = requests.get(url, headers=headers, timeout=timeout)
+            response = requests.get(url, headers=request_headers, timeout=timeout)
         except requests.RequestException as exc:
             raise ScrapeError(f"could not reach the site ({exc.__class__.__name__})") from exc
 

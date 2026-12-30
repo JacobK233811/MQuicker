@@ -71,6 +71,9 @@ only.
 
 ## Show All and Show New
 
+- MQuicker checks one manga at a time. A result line prints as soon as
+  that manga's check finishes. While a page loads, a progress line shows
+  `Checking 3/12: Name...`.
 - A **NEW** line shows `Name: old -> new`, the scanlation group name in
   square brackets, and a link to the original chapter page.
 - A **utd** manga with a new chapter opens the chapter link in your

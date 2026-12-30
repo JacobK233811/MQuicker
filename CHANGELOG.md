@@ -34,11 +34,17 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Changed
 
+- Show All, Show New, and Save Results show a progress line while a page
+  loads and print each result as soon as its check finishes, like the
+  old app. Page script warnings from the hidden Qt browser are hidden
+  again.
 - Replaced `mquicker/scraper.py` with the plug-in package. Plug-in pages
   are parsed with CSS selectors in each site file.
 - Live site fixes: WordPress search uses `div.post-title h3 a`. Asura now
-  uses `asurascanz.com`, `div.bsx a` for search, and `div#readerarea img`
-  for chapter pages. MangaDex uses its public API for search, chapters,
+  uses `asurascans.com`, `div.bsx a` for search, and `div#readerarea img`
+  for chapter pages. It reads chapter links of the form
+  `/comics/<slug>/chapter/<n>` and keeps the old `div.inepcx` rule for
+  `asurascanz.com`. MangaDex uses its public API for search, chapters,
   and pages instead of page selectors.
 - `mquicker/dynamic.py` now loads one JavaScript page for a plug-in
   instead of batching all dynamic pages. It sets the Qt platform plugin
@@ -54,7 +60,7 @@ Site plug-ins and one anchor site per series. Built on the 3.0.0 revamp.
 
 ### Tests
 
-- 118 offline pytest tests, including the dragon animation frames,
+- 121 offline pytest tests, including the dragon animation frames,
   colouring, timing, and the hold-while-waiting behaviour.
   `tests/test_sites.py` checks all 11 site plug-ins with saved copies of
   pages in `tests/fixtures/sites/`.
