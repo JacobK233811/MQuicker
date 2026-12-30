@@ -1,4 +1,4 @@
-/* MQuicker site — no frameworks, system fonts, fast. */
+/* MQuicker site: no frameworks, system fonts, fast. */
 :root {
   --bg: #0a0e16;
   --bg-soft: #0e1420;
@@ -119,6 +119,11 @@ p code, li code, td code, th code { background: rgba(148, 163, 184, 0.12); borde
 .hero-art::before { content: ""; position: absolute; inset: -12% -8%; background: radial-gradient(closest-side, rgba(126, 231, 135, 0.16), transparent 74%); filter: blur(6px); z-index: -1; }
 .hero-art img { width: 100%; border-radius: 14px; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.02) inset; }
 
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+.stat { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); padding: 1rem 1.15rem; }
+.stat strong { display: block; font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.03em; color: var(--green); }
+.stat span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.88rem; }
+
 /* ---------- Sections ---------- */
 section { padding: clamp(3.4rem, 6vw, 5.6rem) 0; border-top: 1px solid var(--line); }
 .hero { border-top: 0; overflow-x: clip; } /* keep the hero glow from widening the page on narrow screens */
@@ -150,11 +155,7 @@ section { padding: clamp(3.4rem, 6vw, 5.6rem) 0; border-top: 1px solid var(--lin
 .card-icon.yellow { background: rgba(242, 204, 96, 0.11); color: var(--yellow); }
 .card-icon svg { width: 21px; height: 21px; }
 .card h3 { margin: 0; font-size: 1.08rem; }
-.features .card h3 { padding-right: 7.4rem; }
 .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
-.badge { position: absolute; top: 1.1rem; right: 1.1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.22rem 0.5rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); background: rgba(148, 163, 184, 0.08); white-space: nowrap; }
-.badge.next { color: var(--violet); border-color: rgba(210, 168, 255, 0.34); background: rgba(210, 168, 255, 0.09); }
-.badge.today { color: var(--green); border-color: rgba(126, 231, 135, 0.34); background: rgba(126, 231, 135, 0.09); }
 
 /* Screenshots */
 .shots { display: grid; gap: 1.6rem; }
@@ -164,7 +165,7 @@ section { padding: clamp(3.4rem, 6vw, 5.6rem) 0; border-top: 1px solid var(--lin
 .shot-note { margin-top: 1.3rem; color: var(--faint); font-size: 0.86rem; }
 
 /* Sources table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); -webkit-overflow-scrolling: touch; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); -webkit-overflow-scrolling: touch; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 620px; }
 th, td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-weight: 700; background: rgba(148, 163, 184, 0.04); }
@@ -182,11 +183,16 @@ td:first-child code { background: rgba(210, 168, 255, 0.1); border-color: rgba(2
 .code-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding: 0.8rem 1.05rem; border-bottom: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
 .code-card figcaption strong { color: var(--text); font-weight: 650; }
 .code-card figcaption code { color: var(--green); background: none; border: 0; padding: 0; }
-.code-card pre { margin: 0; padding: 1.05rem 1.15rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.65; color: #d5e2f5; -webkit-overflow-scrolling: touch; }
-.code-card pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+.code-card pre { margin: 0; padding: 1.05rem 1.15rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.65; color: #d5e2f5; -webkit-overflow-scrolling: touch; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.code-card pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: inherit; }
 
 /* Guide commands */
-.commands { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+.commands { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.1rem; }
+.cmd-list { list-style: none; margin: 0; padding: 1.05rem 1.15rem; display: grid; gap: 0.5rem; font-size: 0.86rem; line-height: 1.55; }
+.cmd-list li { display: grid; grid-template-columns: 14.8rem minmax(0, 1fr); gap: 0.5rem 0.8rem; align-items: baseline; }
+.cmd-list code { background: none; border: 0; padding: 0; color: #d5e2f5; font-size: 0.86rem; white-space: nowrap; }
+.cmd-list span { color: var(--muted); }
+.cmd-list code.path { font-size: 0.86rem; color: #cfe3ff; white-space: normal; overflow-wrap: anywhere; }
 .status-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .status-list li { display: flex; gap: 0.65rem; align-items: baseline; color: var(--muted); font-size: 0.94rem; }
 .status-list code { color: var(--violet); background: rgba(210, 168, 255, 0.1); border: 1px solid rgba(210, 168, 255, 0.25); border-radius: 6px; padding: 0.05rem 0.4rem; }
@@ -196,6 +202,9 @@ td:first-child code { background: rgba(210, 168, 255, 0.1); border-color: rgba(2
 .notice { display: flex; gap: 0.8rem; align-items: flex-start; border: 1px solid rgba(242, 204, 96, 0.32); background: rgba(242, 204, 96, 0.07); border-radius: var(--radius-sm); padding: 1rem 1.15rem; margin-bottom: 2rem; color: #f1e2b5; font-size: 0.95rem; }
 .notice svg { width: 20px; height: 20px; flex: none; margin-top: 0.2rem; color: var(--yellow); }
 .notice strong { color: #fff3cd; }
+.notice.tip { border-color: rgba(126, 231, 135, 0.32); background: rgba(126, 231, 135, 0.07); color: #d5f2d9; }
+.notice.tip svg { color: var(--green); }
+.notice.tip strong { color: #e2fbe6; }
 
 .install-block { margin-bottom: 2.4rem; }
 .install-block:last-child { margin-bottom: 0; }
@@ -206,8 +215,10 @@ td:first-child code { background: rgba(210, 168, 255, 0.1); border-color: rgba(2
 .os-card h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; margin: 0 0 0.55rem; }
 .os-card h4 svg { width: 18px; height: 18px; color: var(--green); }
 .os-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.85rem; }
-.os-card pre { margin: 0 0 0.8rem; padding: 0.8rem 0.9rem; background: #0a101b; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 0.82rem; line-height: 1.6; color: #d5e2f5; }
-.os-card pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+.os-card pre { margin: 0 0 0.8rem; padding: 0.75rem 0.8rem; background: #0a101b; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 0.75rem; line-height: 1.6; color: #d5e2f5; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.os-card pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: inherit; }
+.os-card .copy-row { margin: -0.3rem 0 0.95rem; }
+.os-card .copy-row:last-child { margin-bottom: 0; }
 .copy-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .copy-btn { font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--text); background: rgba(148, 163, 184, 0.1); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.38rem 0.7rem; cursor: pointer; }
 .copy-btn:hover { background: rgba(148, 163, 184, 0.2); }
@@ -217,14 +228,20 @@ details.legacy { border: 1px solid var(--line); border-radius: var(--radius-sm);
 details.legacy > summary { cursor: pointer; padding: 0.95rem 1.1rem; font-weight: 650; font-size: 0.97rem; list-style: none; display: flex; align-items: center; gap: 0.6rem; }
 details.legacy > summary::-webkit-details-marker { display: none; }
 details.legacy > summary::before { content: "+"; color: var(--green); font-family: var(--mono); font-weight: 700; width: 1rem; flex: none; }
-details.legacy[open] > summary::before { content: "–"; }
+details.legacy[open] > summary::before { content: "−"; }
 details.legacy > .legacy-body { padding: 0 1.1rem 1.15rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 details.legacy > .legacy-body p { color: var(--muted); font-size: 0.92rem; }
 details.legacy pre { margin: 0.75rem 0; padding: 0.9rem 1rem; background: #0a101b; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 0.8rem; line-height: 1.58; color: #d5e2f5; }
 details.legacy pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
 .helptext { color: var(--muted); font-size: 0.93rem; }
 .helptext li { margin-bottom: 0.35rem; }
-.helptext ul { padding-left: 1.2rem; margin: 0.5rem 0 0.9rem; }
+.helptext ul, .helptext ol { padding-left: 1.2rem; margin: 0.5rem 0 0.9rem; }
+.legacy-body ol.helptext { padding-left: 1.35rem; }
+
+.community { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; border: 1px solid rgba(126, 231, 135, 0.3); border-radius: var(--radius); background: linear-gradient(180deg, rgba(126, 231, 135, 0.07), rgba(126, 231, 135, 0.02)), var(--panel-2); padding: 1.35rem 1.5rem; margin-top: 1.4rem; }
+.community h3 { margin: 0 0 0.3rem; }
+.community p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.community .actions { margin: 0; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 2.6rem 0 3.2rem; color: var(--muted); font-size: 0.92rem; }
@@ -241,6 +258,7 @@ details.legacy pre code { background: none; border: 0; padding: 0; font-size: in
   .hero-art { max-width: 640px; }
   .features { grid-template-columns: repeat(2, 1fr); }
   .os-grid { grid-template-columns: 1fr; }
+  .commands { grid-template-columns: 1fr; }
 }
 
 /* The full nav row needs about 850px, so switch to the menu button before the links overflow. */
@@ -261,9 +279,27 @@ details.legacy pre code { background: none; border: 0; padding: 0; font-size: in
   .actions .btn { flex: 1 1 auto; }
   .compare, .data-grid, .commands { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
   .card { padding: 1.3rem 1.2rem 1.35rem; }
   .table-wrap { border-radius: 14px; }
   .block-head h3 { font-size: 1.2rem; }
+  .community .actions { width: 100%; }
+}
+
+@media (max-width: 700px) {
+  .table-wrap { overflow-x: visible; }
+  table { min-width: 0; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 0.95rem 1.05rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.55rem; }
+  tr:last-child { border-bottom: 0; }
+  td { border: 0; padding: 0; }
+  td::before { content: attr(data-label); display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-weight: 700; margin-bottom: 0.12rem; }
+}
+
+@media (max-width: 600px) {
+  .cmd-list li { grid-template-columns: 1fr; gap: 0.05rem; }
+  .cmd-list { gap: 0.65rem; }
 }
 
 @media (max-width: 420px) {
