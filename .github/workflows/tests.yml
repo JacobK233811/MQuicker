@@ -1,0 +1,53 @@
+name: Tests
+
+# Run on every push and every pull request.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Tests on Linux
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          # README says "Needs Python 3". Use the newest stable Python 3.
+          python-version: "3.x"
+
+      - name: Install test packages
+        # requirements-dev.txt installs the app packages and pytest.
+        # No test imports Qt, so no Qt install and no display are needed.
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+  windows:
+    name: Tests on Windows
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          # Same Python version as the Linux job.
+          python-version: "3.x"
+
+      - name: Install test packages
+        # Same packages as the Linux job: see requirements-dev.txt.
+        # The tests do not use Qt.
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run the tests
+        # pytest works the same on Windows; the path in tests/ stays the same.
+        run: python -m pytest -q

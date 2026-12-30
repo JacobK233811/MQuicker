@@ -160,13 +160,19 @@ by code.
 | `ReadMng` | readmng.com |
 | `WP` | manhuaplus.com, pmscans.com, isekaiscanmanga.com, ... (JavaScript) |
 | `MR` | mangaread.org, mangaeffect.com, ... (JavaScript) |
-| `Kakalot` | mangkakalot.com |
+| `Kakalot` | mangakakalot.tv, mangakakalot.com |
 | `lh` | lhtranslation.net |
 | `asura` | asurascans.com (JavaScript) |
-| `Zero` | zeroscans.com (JavaScript) |
+| `Zero` | zscans.com, leviatanscans.com, zeroscans.com (JavaScript) |
 | `ManhuaScan` | manhuascan.com |
 | `MangaDex` | mangadex.org (public API) |
 | `InManga` | inmanga.com (JavaScript) |
+
+Status on 2026-12-27 ([docs/SOURCE-HEALTH.md](docs/SOURCE-HEALTH.md)):
+**WP, MR, asura, MangaDex and InManga work** in the code. **Mangelo,
+ReadMng, Kakalot, ManhuaScan and Zero do not work today.** See
+[docs/ADDRESS-CHECKS.md](docs/ADDRESS-CHECKS.md) for the Kakalot, Zero
+and asura address checks.
 
 JavaScript sites need the optional packages from `requirements-optional.txt`
 (PyQt5 and PyQtWebEngine). Without them, MQuicker reports those entries as
@@ -204,12 +210,25 @@ personalization actions, reporting, and the command line. It does not need
 the internet. Each site plug-in is tested with saved page copies in
 `tests/fixtures/sites/`.
 
+Every push and every pull request runs the tests on Linux and Windows
+through GitHub Actions (`.github/workflows/tests.yml`). The tests do not
+use the network or Qt. A red run means something broke on that platform.
+Open the run log, find the failing test, and run `pytest` on that platform.
+
 ## Documentation
 
 - [Usage guide](docs/USAGE.md): every menu option and data file in detail.
 - [Architecture](docs/ARCHITECTURE.md): how the code is organized.
 - [Maintainer guide](docs/MAINTAINER.md): run, test, release, and issue status.
 - [Changelog](CHANGELOG.md): what changed in this revamp.
+- [Troubleshooting](docs/TROUBLESHOOTING.md): common errors and what to do.
+- [Data and backup](docs/DATA-AND-BACKUP.md): your files and how to back them up.
+- [Add a source](docs/ADD-A-SOURCE.md): how to add a site plug-in.
+- [Source health](docs/SOURCE-HEALTH.md): site checks from 2026-12-27.
+- [Address checks](docs/ADDRESS-CHECKS.md): Kakalot, Zero and asura re-check.
+- [Release steps](docs/RELEASE-HOW-TO.md): checks for a release.
+- [Windows smoke test](docs/WINDOWS-SMOKE-TEST.md): live check for asura, MangaDex and InManga.
+- [Old app guide](docs/MAINTAINING.md): the app before the revamp.
 
 ## License
 

@@ -1,2 +1,3 @@
+# The tests use the app packages plus pytest. No Qt package is needed.
 -r requirements.txt
 pytest>=8.0
