@@ -147,14 +147,22 @@ def test_asura_reads_number_from_epcur_span_and_link_from_inepcx_anchor():
 def test_asura_reads_chapters_from_comics_chapter_links():
     plugin = sites.get("asura")
     html = (FIXTURES / "asura_chapters_new.html").read_text(encoding="utf-8")
-    chapters = plugin.list_chapters(
-        "https://asurascans.com/comics/demo-story", get=page_get(html)
-    )
     # New asurascans.com layout: no div.inepcx and no div.eph-num.
-    assert [chapter.number for chapter in chapters] == ["200", "199"]
-    assert chapters[0].url == "https://asurascans.com/comics/demo-story/chapter/200"
-    assert chapters[1].url == "https://asurascans.com/comics/demo-story/chapter/199"
-    assert all(chapter.group == "Asura Scans" for chapter in chapters)
+    # The slug in the links carries a changing hex token (-6e0e08db here).
+    for page_url in (
+        "https://asurascans.com/comics/demo-story",
+        "https://asurascans.com/comics/demo-story-c987e2a8",
+        "https://asurascans.com/manga/4569947261-demo-story/",
+    ):
+        chapters = plugin.list_chapters(page_url, get=page_get(html))
+        assert [chapter.number for chapter in chapters] == ["200", "199"]
+        assert chapters[0].url == (
+            "https://asurascans.com/comics/demo-story-6e0e08db/chapter/200"
+        )
+        assert chapters[1].url == (
+            "https://asurascans.com/comics/demo-story-6e0e08db/chapter/199"
+        )
+        assert all(chapter.group == "Asura Scans" for chapter in chapters)
 
 
 def test_mangelo_academia_link_steps_back():

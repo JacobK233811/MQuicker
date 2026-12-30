@@ -11,6 +11,13 @@ from .base import Chapter, ScrapeError, SitePlugin
 CHAPTER_PATH = re.compile(
     r"/comics/(?P<slug>[^/]+)/chapter/(?P<number>\d+(?:\.\d+)?)(?:[#?].*)?$"
 )
+# The series slug can end in a short hex token that changes over time.
+SLUG_TOKEN = re.compile(r"-[0-9a-f]{6,12}$")
+
+
+def _base_slug(slug):
+    """Drop the changing hex token from a series slug, if it has one."""
+    return SLUG_TOKEN.sub("", slug) if slug else slug
 
 
 class AsuraPlugin(SitePlugin):
@@ -47,17 +54,37 @@ class AsuraPlugin(SitePlugin):
         return None
 
     def _new_chapters(self, soup, page_url):
-        """asurascans.com layout: chapter links are /comics/<slug>/chapter/<n>."""
-        slug = self._slug(page_url)
-        chapters = []
-        seen = set()
+        """asurascans.com layout: chapter links are /comics/<slug>/chapter/<n>.
+
+        Match links on the slug without its changing hex token. When no link
+        matches the page slug, use the series with the most links on the page.
+        This skips chapter links to other series in sidebars.
+        """
+        base = _base_slug(self._slug(page_url))
+        matches = []
+        counts = {}
         for anchor in soup.find_all("a", href=True):
             href = anchor["href"]
             match = CHAPTER_PATH.search(href)
             if match is None:
                 continue
-            if slug is not None and match.group("slug") != slug:
+            slug = match.group("slug")
+            matches.append((anchor, match))
+            counts[slug] = counts.get(slug, 0) + 1
+        if not matches:
+            return []
+        keep = {
+            slug for slug in counts
+            if base is not None and _base_slug(slug) == base
+        }
+        if not keep:
+            keep = {max(counts, key=counts.get)}
+        chapters = []
+        seen = set()
+        for anchor, match in matches:
+            if match.group("slug") not in keep:
                 continue
+            href = anchor["href"]
             clean_href = href.split("#", 1)[0]
             full_url = urljoin(page_url, clean_href)
             if full_url in seen:
