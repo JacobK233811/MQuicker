@@ -16,8 +16,9 @@ SLUG_TOKEN = re.compile(r"-[0-9a-f]{6,12}$")
 
 
 def _base_slug(slug):
-    """Drop the changing hex token from a series slug, if it has one."""
-    return SLUG_TOKEN.sub("", slug) if slug else slug
+    """Drop a leading site id and the changing hex token from a series slug."""
+    slug = re.sub(r"^\d{6,}-", "", slug or "")
+    return SLUG_TOKEN.sub("", slug)
 
 
 class AsuraPlugin(SitePlugin):
@@ -47,44 +48,28 @@ class AsuraPlugin(SitePlugin):
         return chapters
 
     def _slug(self, page_url):
-        """Return the series slug when the page URL is /comics/<slug>."""
+        """Return the series slug from a /comics/<slug> or /manga/<slug> URL."""
         parts = [part for part in urlparse(page_url).path.split("/") if part]
-        if len(parts) >= 2 and parts[0] == "comics":
+        if len(parts) >= 2 and parts[0] in ("comics", "manga"):
             return parts[1]
         return None
 
     def _new_chapters(self, soup, page_url):
         """asurascans.com layout: chapter links are /comics/<slug>/chapter/<n>.
 
-        Match links on the slug without its changing hex token. When no link
-        matches the page slug, use the series with the most links on the page.
+        Match links on the slug without its site id or changing hex token.
         This skips chapter links to other series in sidebars.
         """
         base = _base_slug(self._slug(page_url))
-        matches = []
-        counts = {}
+        chapters = []
+        seen = set()
         for anchor in soup.find_all("a", href=True):
             href = anchor["href"]
             match = CHAPTER_PATH.search(href)
             if match is None:
                 continue
-            slug = match.group("slug")
-            matches.append((anchor, match))
-            counts[slug] = counts.get(slug, 0) + 1
-        if not matches:
-            return []
-        keep = {
-            slug for slug in counts
-            if base is not None and _base_slug(slug) == base
-        }
-        if not keep:
-            keep = {max(counts, key=counts.get)}
-        chapters = []
-        seen = set()
-        for anchor, match in matches:
-            if match.group("slug") not in keep:
+            if base is not None and _base_slug(match.group("slug")) != base:
                 continue
-            href = anchor["href"]
             clean_href = href.split("#", 1)[0]
             full_url = urljoin(page_url, clean_href)
             if full_url in seen:
