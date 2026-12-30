@@ -1,17 +1,15 @@
-"""Tests for the new-shape finders in source_finder.py.
-
-All tests read saved HTML files from tests/fixtures/. No test uses the
-network.
-"""
-
+import sys
 import unittest
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
 import source_finder
 
-FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def fixture(name):
