@@ -224,19 +224,25 @@ td:first-child code { background: rgba(210, 168, 255, 0.1); border-color: rgba(2
 .copy-btn:hover { background: rgba(148, 163, 184, 0.2); }
 .copy-btn.copied { color: var(--green); border-color: rgba(126, 231, 135, 0.45); }
 
-details.legacy { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); margin-bottom: 0.8rem; }
-details.legacy > summary { cursor: pointer; padding: 0.95rem 1.1rem; font-weight: 650; font-size: 0.97rem; list-style: none; display: flex; align-items: center; gap: 0.6rem; }
-details.legacy > summary::-webkit-details-marker { display: none; }
-details.legacy > summary::before { content: "+"; color: var(--green); font-family: var(--mono); font-weight: 700; width: 1rem; flex: none; }
-details.legacy[open] > summary::before { content: "−"; }
-details.legacy > .legacy-body { padding: 0 1.1rem 1.15rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-details.legacy > .legacy-body p { color: var(--muted); font-size: 0.92rem; }
-details.legacy pre { margin: 0.75rem 0; padding: 0.9rem 1rem; background: #0a101b; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 0.8rem; line-height: 1.58; color: #d5e2f5; }
-details.legacy pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+details.fold { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); margin-bottom: 0.8rem; }
+details.fold > summary { cursor: pointer; padding: 0.95rem 1.1rem; font-weight: 650; font-size: 0.97rem; list-style: none; display: flex; align-items: center; gap: 0.6rem; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "+"; color: var(--green); font-family: var(--mono); font-weight: 700; width: 1rem; flex: none; }
+details.fold[open] > summary::before { content: "−"; }
+details.fold > .fold-body { padding: 0 1.1rem 1.15rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+details.fold > .fold-body p { color: var(--muted); font-size: 0.92rem; }
+details.fold .fold-body strong { color: var(--text); }
+details.fold pre { margin: 0.75rem 0; padding: 0.9rem 1rem; background: #0a101b; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 0.8rem; line-height: 1.58; color: #d5e2f5; }
+details.fold pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .helptext { color: var(--muted); font-size: 0.93rem; }
 .helptext li { margin-bottom: 0.35rem; }
 .helptext ul, .helptext ol { padding-left: 1.2rem; margin: 0.5rem 0 0.9rem; }
-.legacy-body ol.helptext { padding-left: 1.35rem; }
+.fold-body ol.helptext { padding-left: 1.35rem; }
+.fold-body .python-steps { margin-bottom: 0; }
+.fold-body .python-steps li { margin-bottom: 0.7rem; }
+.fold-body .python-steps li:last-child { margin-bottom: 0; }
+.python-steps pre { margin: 0.6rem 0 0.55rem; }
+.python-steps .copy-row { margin: 0 0 0.2rem; }
 
 .community { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; border: 1px solid rgba(126, 231, 135, 0.3); border-radius: var(--radius); background: linear-gradient(180deg, rgba(126, 231, 135, 0.07), rgba(126, 231, 135, 0.02)), var(--panel-2); padding: 1.35rem 1.5rem; margin-top: 1.4rem; }
 .community h3 { margin: 0 0 0.3rem; }

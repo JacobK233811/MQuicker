@@ -397,9 +397,25 @@ python checker.py</code></pre>
           <p class="helptext" style="margin-top:0.9rem">On first start, MQuicker opens the setup wizard. The scripts install both requirement files. If the optional packages (PyQt5 and PyQtWebEngine) fail to install, MQuicker still runs and the other sites still work.</p>
         </div>
 
-        <details class="legacy" id="upgrade">
+        <details class="fold python-first" id="python-first">
+          <summary>Need Python first? Start here</summary>
+          <div class="fold-body">
+            <p>MQuicker 3.1.0 needs Python 3.9 or newer. If you do not have Python yet, install it first.</p>
+            <ol class="helptext python-steps">
+              <li><strong>Windows:</strong> Download the installer from <a href="https://www.python.org/downloads/">python.org</a>. On the first screen, tick <strong>"Add python.exe to PATH"</strong>, then press Install. In the terminal, a faster way is:
+                <pre><code id="py-winget">winget install Python.Python.3.12</code></pre>
+                <div class="copy-row"><button class="copy-btn" type="button" data-copy="py-winget">Copy command</button></div>
+              </li>
+              <li><strong>macOS:</strong> Run <code>brew install python</code> in Terminal, or use the installer from <a href="https://www.python.org/downloads/">python.org</a>.</li>
+              <li><strong>Check it worked:</strong> Open a new terminal and run <code>python --version</code> on Windows or <code>python3 --version</code> on macOS. A good answer looks like <code>Python 3.12.4</code>, and any version from 3.9 up is fine. If the command is not found, close and reopen the terminal and try again. On Windows, run the installer again and tick <strong>"Add python.exe to PATH"</strong>. If it still fails, reinstall Python from python.org.</li>
+              <li><strong>Then come back</strong> and continue with the steps above.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="fold" id="upgrade">
           <summary>Upgrading from MQuicker 3.0 or older?</summary>
-          <div class="legacy-body">
+          <div class="fold-body">
             <p>Your data stays compatible: old three-field lines in <code>saved/list.txt</code> still load. Older two-step installs used Miniconda and <code>WindowsSetUp\mq</code>; 3.1.0 uses <code>.venv</code> and the new setup scripts. To move across:</p>
             <ol class="helptext">
               <li>Close MQuicker. Back up <code>user.txt</code> and your <code>saved/</code> folder to a place outside the install folder.</li>
