@@ -227,6 +227,7 @@ Open the run log, find the failing test, and run `pytest` on that platform.
 - [Source health](docs/SOURCE-HEALTH.md): site checks from 2026-12-27.
 - [Address checks](docs/ADDRESS-CHECKS.md): Kakalot, Zero and asura re-check.
 - [Release steps](docs/RELEASE-HOW-TO.md): checks for a release.
+- [Release checklist](docs/RELEASE-CHECKLIST.md): hand test for a Windows installer build.
 - [Windows smoke test](docs/WINDOWS-SMOKE-TEST.md): live check for asura, MangaDex and InManga.
 - [Old app guide](docs/MAINTAINING.md): the app before the revamp.
 
