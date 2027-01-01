@@ -33,17 +33,27 @@ def _number(text):
     return float(raw) if "." in raw else int(raw)
 
 
+def _asura_base_slug(slug):
+    """Drop a leading site id and the changing hex token from a series slug."""
+    slug = re.sub(r"^\d{6,}-", "", slug or "")
+    return re.sub(r"-[0-9a-f]{6,12}$", "", slug)
+
+
 def asura_chapter_links(html, url):
-    """asura new layout: highest chapter from /comics/<slug>/chapter/<n> links."""
+    """asura new layout: highest chapter from /comics/<slug>/chapter/<n> links.
+
+    Match links on the slug without its site id or changing hex token. This
+    skips chapter links to other series in sidebars.
+    """
     soup = BeautifulSoup(html, "html.parser")
-    slug = None
     parts = [part for part in urlparse(url).path.split("/") if part]
-    if len(parts) >= 2 and parts[0] == "comics":
-        slug = parts[1]
+    base = None
+    if len(parts) >= 2 and parts[0] in ("comics", "manga"):
+        base = _asura_base_slug(parts[1])
     best = None
     for link in soup.find_all("a", href=ASURA_CHAPTER_HREF):
         match = ASURA_CHAPTER_HREF.search(link["href"])
-        if slug is not None and match.group("slug") != slug:
+        if base is not None and _asura_base_slug(match.group("slug")) != base:
             continue
         number = float(match.group("number"))
         if best is None or number > best[0]:
